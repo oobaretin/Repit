@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  INTRODUCTORY_TRIAL_DAYS,
   PLAN_DISPLAY,
   PRIVACY_POLICY_URL,
   SUBSCRIPTION_LEGAL,
@@ -31,10 +32,10 @@ const PAYWALL_COPY = {
   },
   afterFirstSession: {
     title: 'Your free sessions are complete',
-    subtitle: 'You’ve practiced 3 times with Repit. Start a 7-day free trial to keep your streak, history, and daily practice.',
+    subtitle: `You’ve practiced 3 times with Repit. Start a ${INTRODUCTORY_TRIAL_DAYS}-day free trial to keep your streak, history, and daily practice.`,
   },
   default: {
-    title: 'Start your 7-day free trial',
+    title: `Start your ${INTRODUCTORY_TRIAL_DAYS}-day free trial`,
     subtitle: 'Full access to Repit. Cancel anytime before the trial ends.',
   },
 } as const;
@@ -185,7 +186,7 @@ const PaywallScreen: React.FC<PaywallScreenProps> = ({
           disabled={busy}
           className="welcome-unlock-btn mt-6 w-full rounded-2xl py-4 text-base font-semibold disabled:opacity-50"
         >
-          {busy ? 'Please wait…' : 'Start 7-day free trial'}
+          {busy ? 'Please wait…' : `Start ${INTRODUCTORY_TRIAL_DAYS}-day free trial`}
         </button>
 
         <button

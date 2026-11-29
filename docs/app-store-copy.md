@@ -27,7 +27,7 @@ Use this when creating the listing in App Store Connect.
 
 ## Monetization
 
-**Model:** Free download · **7-day free trial** · **$24.99/year** or **$4.99/month** after trial.
+**Model:** Free download · **3-day free trial** · **$24.99/year** or **$4.99/month** after trial.
 
 Full plan, onboarding, and paywall copy: [subscription-plan.md](./subscription-plan.md).
 
@@ -48,7 +48,7 @@ Optional. Can be updated without a new app review.
 ```
 Repit is a minimal japa and mala timer for mantra practice, breath counting, and any repetition-based mindfulness routine.
 
-Try three practice sessions free. After that, start a 7-day free trial — then choose annual ($24.99/year) or monthly ($4.99/month). Cancel anytime in your Apple ID subscription settings.
+Try three practice sessions free. After that, start a 3-day free trial — then choose annual ($24.99/year) or monthly ($4.99/month). Cancel anytime in your Apple ID subscription settings.
 
 Set your target — 27, 54, 108, 1000, or any count — tap Start, and follow the breathing circle. Each rep brings a gentle sound and haptic tap so you can stay present without watching the screen.
 
@@ -66,7 +66,7 @@ FEATURES
 
 SUBSCRIPTION
 
-Repit requires a subscription after three free practice sessions (then a 7-day trial when you subscribe). Payment is charged to your Apple ID. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. Manage subscriptions in Settings → Apple ID → Subscriptions.
+Repit requires a subscription after three free practice sessions (then a 3-day trial when you subscribe). Payment is charged to your Apple ID. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. Manage subscriptions in Settings → Apple ID → Subscriptions.
 
 WHO IT'S FOR
 
@@ -108,7 +108,7 @@ mantra,meditation,timer,breath counting,mala beads,affirmation,japa,108,repetiti
 ```
 Repit is a japa and mala repetition timer for mantra, breath counting, and mindful practice.
 
-• First session free, then 7-day trial — annual or monthly subscription
+• Three free sessions, then 3-day trial — annual or monthly subscription
 • Traditional presets: 27, 54, 108, 1000
 • Home Screen widget — streak and weekly reps
 • Breathing circle synced to your pace
@@ -174,8 +174,9 @@ Optional field when submitting:
 ```
 Repit is a japa and mala repetition timer. No account is required.
 
-Subscriptions: complete onboarding → tap "Begin practice" → finish **three** free sessions → paywall on session 4 → start 7-day trial with sandbox Apple ID when prompted.
-Products: com.repit.app.premium.annual and com.repit.app.premium.monthly (7-day free trial each).
+Subscriptions: complete onboarding → tap "Begin practice" → finish **three** free sessions → paywall on session 4 → start 3-day trial with sandbox Apple ID when prompted.
+Products: com.repit.app.premium.annual and com.repit.app.premium.monthly (3-day free trial each).
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Restore purchases is on the paywall.
 
 Home Screen widget: complete a session → add Repit "Practice" widget from the Home Screen gallery.

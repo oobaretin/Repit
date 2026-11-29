@@ -15,7 +15,7 @@ Strategy for raising perceived value **without cloud backup or accounts**. Align
 | 10 sounds + haptics | ✓ |
 | Focus lock + Face ID app lock | ✓ |
 | Lifetime stats (`totalSessions`, `totalReps`, `lastSessionAt`) | ✓ — `SessionStats` in `types.ts`, persisted via `usePersistentState` |
-| Subscription + 7-day trial | ✓ — RevenueCat wired, pending App Store Connect |
+| Subscription + 3-day trial | ✓ — Native Repit; products in App Store Connect |
 
 **Gap:** Stats are aggregate only — no history, streaks, custom presets, widgets, or Watch.
 

@@ -3,6 +3,9 @@ export const ENTITLEMENT_PREMIUM = 'premium';
 /** Full practice sessions before subscription is required (trial starts after this). */
 export const FREE_SESSION_LIMIT = 3;
 
+/** StoreKit introductory offer length (must match App Store Connect). */
+export const INTRODUCTORY_TRIAL_DAYS = 3;
+
 export const PRODUCT_ANNUAL = 'com.repit.app.premium.annual';
 export const PRODUCT_MONTHLY = 'com.repit.app.premium.monthly';
 
@@ -22,13 +25,13 @@ export const PLAN_DISPLAY: Record<SubscriptionPlan, Omit<PlanDisplay, 'id'>> = {
   annual: {
     title: 'Annual',
     priceLabel: '$24.99 / year',
-    detail: '7 days free, then $24.99/year · Less than $2.10/month',
+    detail: '3 days free, then $24.99/year · Less than $2.10/month',
     badge: 'Best value',
   },
   monthly: {
     title: 'Monthly',
     priceLabel: '$4.99 / month',
-    detail: '7 days free, then $4.99/month',
+    detail: '3 days free, then $4.99/month',
   },
 };
 

@@ -4,6 +4,8 @@ Repit includes a WidgetKit extension that shows your **day streak**, **reps this
 
 **Tap the widget** → opens the app via `repit://practice?start=1` and starts a session when subscribed (otherwise shows the paywall).
 
+> **Native (v2):** Widget + App Group live in [`RepitNative/`](../RepitNative/README.md). This doc describes the **legacy Capacitor** widget.
+
 Data flows: **App (Capacitor)** → `WidgetSyncPlugin` → **App Group** (`group.com.repit.app`) → **RepitWidget**.
 
 ---

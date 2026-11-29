@@ -34,6 +34,7 @@ import UnlockWelcomeScreen from './components/UnlockWelcomeScreen';
 import FocusLockOverlay from './components/FocusLockOverlay';
 import BrandMark from './components/BrandMark';
 import ConfigPill from './components/ConfigPill';
+import PracticeProgressCard from './components/PracticeProgressCard';
 import PracticeAdjustSheet from './components/PracticeAdjustSheet';
 import OnboardingFlow from './components/OnboardingFlow';
 import PaywallScreen from './components/PaywallScreen';
@@ -538,11 +539,6 @@ const App: React.FC = () => {
             onRestorePurchases={handleRestorePurchases}
             isTimerActive={isTimerActive}
             totalSessions={sessionStats.totalSessions}
-            totalReps={sessionStats.totalReps}
-            currentStreak={currentStreak}
-            longestStreak={longestStreak}
-            repsThisWeek={repsThisWeek}
-            sessionHistory={sessionHistory}
             customPresets={customPresets}
             practiceIntention={practiceIntention}
             setPracticeIntention={setPracticeIntention}
@@ -611,14 +607,23 @@ const App: React.FC = () => {
               )}
 
               {!focusLocked && timerState === TimerState.Idle && !showComplete && (
-                <ConfigPill
-                  summary={sessionSummary}
-                  intention={practiceIntention}
-                  currentStreak={currentStreak}
-                  repsThisWeek={repsThisWeek}
-                  isNewPractitioner={sessionStats.totalSessions === 0}
-                  onPress={openAdjustSheet}
-                />
+                <div className="flex w-full max-w-md flex-col gap-3 px-1">
+                  {sessionStats.totalSessions > 0 ? (
+                    <PracticeProgressCard
+                      totalSessions={sessionStats.totalSessions}
+                      totalReps={sessionStats.totalReps}
+                      currentStreak={currentStreak}
+                      longestStreak={longestStreak}
+                      repsThisWeek={repsThisWeek}
+                    />
+                  ) : null}
+                  <ConfigPill
+                    summary={sessionSummary}
+                    intention={practiceIntention}
+                    isNewPractitioner={sessionStats.totalSessions === 0}
+                    onPress={openAdjustSheet}
+                  />
+                </div>
               )}
             </div>
           </>

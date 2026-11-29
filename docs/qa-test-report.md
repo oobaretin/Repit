@@ -20,6 +20,8 @@ npm run qa        # verify + browser Tier 1
 npm run qa:browser  # Playwright only (requires: npx playwright install chromium)
 ```
 
+**Repit Native (SwiftUI):** Same logic is covered in `RepitNative/RepitTests` — run **Product → Test** in Xcode or see `RepitNative/README.md`.
+
 ### Logic checks (`npm run verify`)
 
 | Check | Result |
@@ -123,7 +125,7 @@ npm run qa
 npm run build:ios && npm run open:ios
 ```
 
-In Xcode: **iPhone 15** (or any) simulator → **Product → Clean Build Folder** (⇧⌘K) → Run (⌘R).
+In Xcode: scheme **App** → **iPhone Simulator** → Personal Team on Signing (see [ios-local-signing.md](./ios-local-signing.md)) → **Product → Clean Build Folder** (⇧⌘K) → Run (⌘R).
 
 | # | Simulator test | Pass? | Notes |
 |---|----------------|-------|-------|
@@ -152,11 +154,42 @@ Good for copy, layout, settings, paywall UI — not native animation parity.
 
 ---
 
-## Deferred until you have hardware + Developer account
+## Repit Native (SwiftUI v2.0) — manual QA
+
+**Project:** `RepitNative/Repit.xcodeproj` · scheme **Repit** · iOS 17+  
+**Automated:** `RepitTests` / **⌘U** (or `npm run verify` for shared logic)
+
+Use **27 reps · 0.5s** for fast passes; finish one full **108 · 1.5s** session before sign-off.
+
+| # | Flow | Expected | Pass |
+|---|------|----------|------|
+| 1 | Fresh install / erase sim | Onboarding → tap-along (3 taps) → optional name | [ ] |
+| 2 | First session | No paywall on session 1 start; complete sheet + streak line | [ ] |
+| 3 | Free limit | Sessions 2–3 work; session 4 **start** shows paywall (3-day trial copy) | [ ] |
+| 4 | DEBUG purchase | Without RevenueCat key, paywall simulates premium; unlimited sessions | [ ] |
+| 5 | Timer | Start / pause / resume / complete; progress ring; circle hint text | [ ] |
+| 6 | Adjust sheet | Idle pill → reps, interval, sound; link to full settings | [ ] |
+| 7 | Sounds + None | Mala, Gong, Crystal, Bowl audible in sim; None = haptics only | [ ] |
+| 8 | Focus lock | Auto lock on run; hold ~1.2s to exit; session not reset | [ ] |
+| 9 | App lock | Settings lock on leave → welcome / Face ID on return (device for Face ID) | [ ] |
+| 10 | Reminder | Toggle + time in settings; notification permission prompt | [ ] |
+| 11 | Widget | After a session, add home widget; stats update; tap → `repit://practice?start=1` autostart | [ ] |
+| 12 | Deep link (sim) | `xcrun simctl openurl booted 'repit://practice?start=1'` starts or paywall | [ ] |
+| 13 | Background | App background → timer pauses | [ ] |
+
+**Simulator verified (BNW Dev):** App installs and launches — November 29, 2026.
+
+**Notes:** Personal Team may show **widget zeros** until App Group `group.com.oobaretin.repit.native.dev` is enabled ([ios-widget-setup.md](ios-widget-setup.md)).
+
+---
+
+## Deferred (Developer account on hold)
+
+Paid **Apple Developer Program** enrollment is **paused for now** — focus on simulator + Personal Team debug builds until you enroll.
 
 | Item | Blocked by |
 |------|------------|
-| TestFlight / App Store | Paid Apple Developer Program |
+| TestFlight / App Store | Paid Apple Developer Program (on hold) |
 | Sandbox IAP / RevenueCat live | Developer account |
 | Home Screen widget (App Groups) | Developer account + device testing |
 | Notification at fire time on device | Physical iPhone (optional Simulator re-check at 8:00 AM) |
@@ -182,8 +215,9 @@ Good for copy, layout, settings, paywall UI — not native animation parity.
 - [x] Privacy policy live at GitHub Pages
 - [x] App Store screenshots regenerated
 - [x] Tier 2 Simulator checklist (10/10 — August 7, 2026)
+- [ ] Repit Native manual QA (checklist above — in progress)
 - [ ] Tier 3 device pass (blocked — no iPhone)
 - [ ] Subscription sandbox (blocked — no Developer account)
 
 **Tester:** osagie obaretin  
-**Last updated:** August 7, 2026
+**Last updated:** November 29, 2026

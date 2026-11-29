@@ -10,7 +10,7 @@ Step-by-step guide to enable real subscriptions. Product IDs and entitlement nam
 | Monthly product | `com.repit.app.premium.monthly` |
 | Annual price | $24.99/year |
 | Monthly price | $4.99/month |
-| Free trial | 7 days (both products) |
+| Free trial | 3 days (both products) |
 
 ---
 
@@ -53,7 +53,7 @@ Step-by-step guide to enable real subscriptions. Product IDs and entitlement nam
 5. **Review information** → screenshot of paywall (optional for review)
 6. **Introductory offers** → **+**:
    - Type: **Free**
-   - Duration: **7 days**
+   - Duration: **3 days**
    - Eligibility: **New subscribers** (default)
 7. Save and set status to **Ready to Submit**
 
@@ -67,7 +67,7 @@ Repeat with:
 | Product ID | `com.repit.app.premium.monthly` |
 | Subscription duration | 1 month |
 | Price | $4.99 (Tier 5) |
-| Intro offer | 7-day free trial |
+| Intro offer | 3-day free trial |
 
 ### 5. Subscription group order
 
@@ -172,7 +172,7 @@ Run on a **physical device** or simulator signed with your dev team. Subscriptio
 1. Delete Repit from device (fresh install)
 2. Run from Xcode (▶)
 3. Complete **onboarding** (3 screens)
-4. On paywall → **Start 7-day free trial**
+4. On paywall → **Start 3-day free trial**
 5. Sign in with **sandbox Apple ID** when iOS prompts
 6. Confirm purchase — app should unlock
 
@@ -216,7 +216,7 @@ After a test purchase:
 
 - [ ] Paid Applications Agreement active
 - [ ] Subscription group **Repit Premium** created
-- [ ] Both products with 7-day free trial
+- [x] Both products with 3-day free trial (App Store Connect)
 - [ ] RevenueCat app + entitlement `premium`
 - [ ] Offering **default** is current with Annual + Monthly packages
 - [ ] `.env` with `VITE_REVENUECAT_IOS_API_KEY`

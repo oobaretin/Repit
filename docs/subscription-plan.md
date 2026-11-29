@@ -1,8 +1,18 @@
 # Repit — Subscription Plan
 
-Monetization model for v1.1: **3 free practice sessions** after onboarding, then **7-day free trial** (via StoreKit intro offer), then **annual (recommended)** or **monthly** subscription. No access after free sessions or trial without subscribing.
+Monetization model for v1.1: **3 free practice sessions** after onboarding, then **3-day free trial** (via StoreKit intro offer), then **annual (recommended)** or **monthly** subscription. No access after free sessions or trial without subscribing.
 
 **Bundle ID:** `com.repit.app`
+
+### Locked (Nov 2026)
+
+| Decision | Value |
+|----------|--------|
+| Ship target | **Repit Native** only (`RepitNative/`) |
+| Annual / monthly | **$24.99/year** · **$4.99/month** (App Store Connect) |
+| Intro trial | **3 days** (both products) |
+| EULA | [Apple Standard EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) |
+| Privacy | `https://oobaretin.github.io/Repit/` |
 
 **Setup guide:** [revenuecat-setup.md](./revenuecat-setup.md) — App Store Connect + RevenueCat step-by-step.
 
@@ -14,7 +24,7 @@ Monetization model for v1.1: **3 free practice sessions** after onboarding, then
 |------|----------|-------------------|----------------|
 | **Annual** (default on paywall) | **$24.99/year** | ~$2.08/mo | Tier 25 |
 | **Monthly** (secondary option) | **$4.99/month** | $4.99/mo | Tier 5 |
-| **Free trial** | **7 days** | — | Introductory offer |
+| **Free trial** | **3 days** | — | Introductory offer |
 
 Annual saves ~**58%** vs monthly ($59.88/year at monthly rate).
 
@@ -53,8 +63,8 @@ Create one group, e.g. **`Repit Premium`**.
 
 | Product ID | Type | Duration | Intro offer |
 |------------|------|----------|-------------|
-| `com.repit.app.premium.annual` | Auto-renewable | 1 year | 7-day free trial |
-| `com.repit.app.premium.monthly` | Auto-renewable | 1 month | 7-day free trial |
+| `com.repit.app.premium.annual` | Auto-renewable | 1 year | 3-day free trial |
+| `com.repit.app.premium.monthly` | Auto-renewable | 1 month | 3-day free trial |
 
 - Attach **both** products to the same subscription group (user picks one).
 - Set **annual as rank 1** (shown first).
@@ -71,7 +81,7 @@ Create one group, e.g. **`Repit Premium`**.
 | Link | URL |
 |------|-----|
 | Privacy Policy | `https://oobaretin.github.io/Repit/` |
-| Terms of Use (EULA) | Apple standard EULA, or custom hosted URL |
+| Terms of Use (EULA) | [Apple Standard EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) |
 
 Subscription auto-renewal disclosure is **required** on the paywall (see copy below).
 
@@ -89,7 +99,7 @@ Install (free)
     → Sessions 1–3 free (full app access)
     → Session complete shows streak + “X free sessions remaining”
     → After session 3 complete → Paywall (“Your free sessions are complete”)
-    → Start 7-day trial (StoreKit purchase with intro offer)
+    → Start 3-day trial (StoreKit purchase with intro offer)
     → Full app access during trial
     → Day 5–6: soft reminder (in-app banner)
     → Trial ends → must subscribe to continue
@@ -159,11 +169,11 @@ Shown after the **third free session** (and when trial expires, or when starting
 
 ### Subhead (after free sessions)
 
-`You’ve practiced 3 times with Repit. Start a 7-day free trial to keep your streak, history, and daily practice.`
+`You’ve practiced 3 times with Repit. Start a 3-day free trial to keep your streak, history, and daily practice.`
 
 ### Headline (default / from settings)
 
-`Start your 7-day free trial`
+`Start your 3-day free trial`
 
 ### Subhead (default)
 
@@ -184,7 +194,7 @@ Shown after the **third free session** (and when trial expires, or when starting
 
 ```
 $24.99 / year
-7 days free, then $24.99/year
+3 days free, then $24.99/year
 Less than $2.10/month
 ```
 
@@ -192,12 +202,12 @@ Less than $2.10/month
 
 ```
 $4.99 / month
-7 days free, then $4.99/month
+3 days free, then $4.99/month
 ```
 
 ### Primary button
 
-`Start 7-day free trial`
+`Start 3-day free trial`
 
 *(Apple replaces with localized price at runtime.)*
 
@@ -276,11 +286,11 @@ hooks/useSubscription.ts          — isPremium, trialDaysRemaining
 ### Apple review notes (add when submitting)
 
 ```
-Subscriptions: complete onboarding → complete 3 free sessions → paywall → tap "Start 7-day free trial" → use sandbox account.
+Subscriptions: complete onboarding → complete 3 free sessions → paywall → tap "Start 3-day free trial" → use sandbox account.
 
 Product IDs:
-- com.repit.app.premium.annual (7-day trial)
-- com.repit.app.premium.monthly (7-day trial)
+- com.repit.app.premium.annual (3-day trial)
+- com.repit.app.premium.monthly (3-day trial)
 
 Restore purchases is available on the paywall and in Settings.
 Daily reminder: Settings → Daily reminder → allow notifications when prompted.
@@ -297,7 +307,7 @@ See [app-store-copy.md](./app-store-copy.md) — subscription description, promo
 ## Checklist before shipping subscriptions
 
 - [ ] Subscription products created in App Store Connect  
-- [ ] 7-day introductory offer on both products  
+- [x] 3-day introductory offer on both products (locked in App Store Connect)  
 - [x] Onboarding + paywall implemented  
 - [x] 3 free sessions before paywall  
 - [x] Restore purchases works (Settings + paywall)  

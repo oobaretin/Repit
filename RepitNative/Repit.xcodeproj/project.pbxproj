@@ -1,0 +1,915 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		RNB001A2B3C4D5E6F7080901 /* RepitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF001A2B3C4D5E6F7080901 /* RepitApp.swift */; };
+		RNB002A2B3C4D5E6F7080901 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF002A2B3C4D5E6F7080901 /* RootView.swift */; };
+		RNB003A2B3C4D5E6F7080901 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF003A2B3C4D5E6F7080901 /* ContentView.swift */; };
+		RNB004A2B3C4D5E6F7080901 /* RepitTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF004A2B3C4D5E6F7080901 /* RepitTheme.swift */; };
+		RNB040A2B3C4D5E6F7080901 /* BrandRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF040A2B3C4D5E6F7080901 /* BrandRingView.swift */; };
+		RNB005A2B3C4D5E6F7080901 /* SuccessPulseModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF005A2B3C4D5E6F7080901 /* SuccessPulseModifier.swift */; };
+		RNB006A2B3C4D5E6F7080901 /* PracticeSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF006A2B3C4D5E6F7080901 /* PracticeSettings.swift */; };
+		RNB007A2B3C4D5E6F7080901 /* RepitModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF007A2B3C4D5E6F7080901 /* RepitModelContainer.swift */; };
+		RNB008A2B3C4D5E6F7080901 /* SettingsBootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF008A2B3C4D5E6F7080901 /* SettingsBootstrap.swift */; };
+		RNB009A2B3C4D5E6F7080901 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = RNF009A2B3C4D5E6F7080901 /* Assets.xcassets */; };
+		RNB010A2B3C4D5E6F7080901 /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF010A2B3C4D5E6F7080901 /* TimerView.swift */; };
+		RNB011A2B3C4D5E6F7080901 /* TimerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF011A2B3C4D5E6F7080901 /* TimerViewModel.swift */; };
+		RNB012A2B3C4D5E6F7080901 /* TimerCircleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF012A2B3C4D5E6F7080901 /* TimerCircleView.swift */; };
+		RNB013A2B3C4D5E6F7080901 /* SessionPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF013A2B3C4D5E6F7080901 /* SessionPhase.swift */; };
+		RNB014A2B3C4D5E6F7080901 /* TickSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF014A2B3C4D5E6F7080901 /* TickSound.swift */; };
+		RNB015A2B3C4D5E6F7080901 /* TimerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF015A2B3C4D5E6F7080901 /* TimerEngine.swift */; };
+		RNB016A2B3C4D5E6F7080901 /* TickSoundPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF016A2B3C4D5E6F7080901 /* TickSoundPlayer.swift */; };
+		RNB017A2B3C4D5E6F7080901 /* HapticFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF017A2B3C4D5E6F7080901 /* HapticFeedback.swift */; };
+		RNB018A2B3C4D5E6F7080901 /* mala.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = RNF018A2B3C4D5E6F7080901 /* mala.mp3 */; };
+		RNB019A2B3C4D5E6F7080901 /* RepPresets.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF019A2B3C4D5E6F7080901 /* RepPresets.swift */; };
+		RNB01AA2B3C4D5E6F7080901 /* FormatDuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF01AA2B3C4D5E6F7080901 /* FormatDuration.swift */; };
+		RNB01BA2B3C4D5E6F7080901 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF01BA2B3C4D5E6F7080901 /* SettingsStore.swift */; };
+		RNB01CA2B3C4D5E6F7080901 /* AdjustPracticePill.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF01CA2B3C4D5E6F7080901 /* AdjustPracticePill.swift */; };
+		RNB01DA2B3C4D5E6F7080901 /* PracticeAdjustSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF01DA2B3C4D5E6F7080901 /* PracticeAdjustSheet.swift */; };
+		RNB01EA2B3C4D5E6F7080901 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF01EA2B3C4D5E6F7080901 /* SettingsView.swift */; };
+		RNB01FA2B3C4D5E6F7080901 /* SessionRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF01FA2B3C4D5E6F7080901 /* SessionRecord.swift */; };
+		RNB020A2B3C4D5E6F7080901 /* PracticeStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF020A2B3C4D5E6F7080901 /* PracticeStats.swift */; };
+		RNB021A2B3C4D5E6F7080901 /* SessionFinishedSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF021A2B3C4D5E6F7080901 /* SessionFinishedSnapshot.swift */; };
+		RNB022A2B3C4D5E6F7080901 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF022A2B3C4D5E6F7080901 /* SessionStore.swift */; };
+		RNB023A2B3C4D5E6F7080901 /* PracticeProgressCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF023A2B3C4D5E6F7080901 /* PracticeProgressCard.swift */; };
+		RNB024A2B3C4D5E6F7080901 /* SessionCompleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF024A2B3C4D5E6F7080901 /* SessionCompleteView.swift */; };
+		RNB025A2B3C4D5E6F7080901 /* RepitSubscription.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF025A2B3C4D5E6F7080901 /* RepitSubscription.swift */; };
+		RNB026A2B3C4D5E6F7080901 /* SubscriptionAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF026A2B3C4D5E6F7080901 /* SubscriptionAccess.swift */; };
+		RNB027A2B3C4D5E6F7080901 /* DisplayName.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF027A2B3C4D5E6F7080901 /* DisplayName.swift */; };
+		RNB028A2B3C4D5E6F7080901 /* OnboardingMiniCircle.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF028A2B3C4D5E6F7080901 /* OnboardingMiniCircle.swift */; };
+		RNB029A2B3C4D5E6F7080901 /* OnboardingRhythmDemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF029A2B3C4D5E6F7080901 /* OnboardingRhythmDemoView.swift */; };
+		RNB02AA2B3C4D5E6F7080901 /* OnboardingTapAlongView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF02AA2B3C4D5E6F7080901 /* OnboardingTapAlongView.swift */; };
+		RNB02BA2B3C4D5E6F7080901 /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF02BA2B3C4D5E6F7080901 /* OnboardingFlowView.swift */; };
+		RNB02CA2B3C4D5E6F7080901 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF02CA2B3C4D5E6F7080901 /* PaywallView.swift */; };
+		RNB02DA2B3C4D5E6F7080901 /* PaywallPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF02DA2B3C4D5E6F7080901 /* PaywallPlan.swift */; };
+		RNB02EA2B3C4D5E6F7080901 /* SubscriptionConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF02EA2B3C4D5E6F7080901 /* SubscriptionConfig.swift */; };
+		RNB02FA2B3C4D5E6F7080901 /* SubscriptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF02FA2B3C4D5E6F7080901 /* SubscriptionService.swift */; };
+		RNB030A2B3C4D5E6F7080901 /* TrialReminderBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF030A2B3C4D5E6F7080901 /* TrialReminderBanner.swift */; };
+		RNB032A2B3C4D5E6F7080901 /* AppLockService.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF032A2B3C4D5E6F7080901 /* AppLockService.swift */; };
+		RNB033A2B3C4D5E6F7080901 /* UnlockWelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF033A2B3C4D5E6F7080901 /* UnlockWelcomeView.swift */; };
+		RNB034A2B3C4D5E6F7080901 /* FocusLockOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF034A2B3C4D5E6F7080901 /* FocusLockOverlayView.swift */; };
+		RNB035A2B3C4D5E6F7080901 /* ReminderTimeFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF035A2B3C4D5E6F7080901 /* ReminderTimeFormat.swift */; };
+		RNB036A2B3C4D5E6F7080901 /* ReminderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF036A2B3C4D5E6F7080901 /* ReminderService.swift */; };
+		RNB031A2B3C4D5E6F7080901 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = RNPKGPROD001A2B3C4D5E6F7080901 /* RevenueCat */; };
+		RNB037A2B3C4D5E6F7080901 /* PracticeDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF037A2B3C4D5E6F7080901 /* PracticeDeepLink.swift */; };
+		RNB038A2B3C4D5E6F7080901 /* DeepLinkRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF038A2B3C4D5E6F7080901 /* DeepLinkRouter.swift */; };
+		RNB039A2B3C4D5E6F7080901 /* WidgetAppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF039A2B3C4D5E6F7080901 /* WidgetAppGroup.swift */; };
+		RNB03AA2B3C4D5E6F7080901 /* WidgetDataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF03AA2B3C4D5E6F7080901 /* WidgetDataStore.swift */; };
+		RNB03BA2B3C4D5E6F7080901 /* PracticeIntention.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF03EA2B3C4D5E6F7080901 /* PracticeIntention.swift */; };
+		RNBTEST001A2B3C4D5E6F70809 /* CoreLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNFTEST001A2B3C4D5E6F70809 /* CoreLogicTests.swift */; };
+		RWB002WIDGET000000000001 /* RepitWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = RWF001WIDGET000000000001 /* RepitWidget.swift */; };
+		RWEM002WIDGET000000000001 /* RepitWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = RWP001WIDGET000000000001 /* RepitWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		RWC001WIDGET000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = RNP001A2B3C4D5E6F7080901 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = RWT001WIDGET000000000001;
+			remoteInfo = RepitWidgetExtension;
+		};
+		RWCPTEST001A2B3C4D5E6F70809 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = RNP001A2B3C4D5E6F7080901 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = RNT001A2B3C4D5E6F7080901;
+			remoteInfo = Repit;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		RWEM001WIDGET000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				RWEM002WIDGET000000000001 /* RepitWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		RNF001A2B3C4D5E6F7080901 /* RepitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepitApp.swift; sourceTree = "<group>"; };
+		RNF002A2B3C4D5E6F7080901 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		RNF003A2B3C4D5E6F7080901 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		RNF004A2B3C4D5E6F7080901 /* RepitTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepitTheme.swift; sourceTree = "<group>"; };
+		RNF040A2B3C4D5E6F7080901 /* BrandRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandRingView.swift; sourceTree = "<group>"; };
+		RNF005A2B3C4D5E6F7080901 /* SuccessPulseModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuccessPulseModifier.swift; sourceTree = "<group>"; };
+		RNF006A2B3C4D5E6F7080901 /* PracticeSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSettings.swift; sourceTree = "<group>"; };
+		RNF007A2B3C4D5E6F7080901 /* RepitModelContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepitModelContainer.swift; sourceTree = "<group>"; };
+		RNF008A2B3C4D5E6F7080901 /* SettingsBootstrap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsBootstrap.swift; sourceTree = "<group>"; };
+		RNF009A2B3C4D5E6F7080901 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		RNF010A2B3C4D5E6F7080901 /* TimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerView.swift; sourceTree = "<group>"; };
+		RNF011A2B3C4D5E6F7080901 /* TimerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerViewModel.swift; sourceTree = "<group>"; };
+		RNF012A2B3C4D5E6F7080901 /* TimerCircleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerCircleView.swift; sourceTree = "<group>"; };
+		RNF013A2B3C4D5E6F7080901 /* SessionPhase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionPhase.swift; sourceTree = "<group>"; };
+		RNF014A2B3C4D5E6F7080901 /* TickSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TickSound.swift; sourceTree = "<group>"; };
+		RNF015A2B3C4D5E6F7080901 /* TimerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerEngine.swift; sourceTree = "<group>"; };
+		RNF016A2B3C4D5E6F7080901 /* TickSoundPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TickSoundPlayer.swift; sourceTree = "<group>"; };
+		RNF017A2B3C4D5E6F7080901 /* HapticFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticFeedback.swift; sourceTree = "<group>"; };
+		RNF018A2B3C4D5E6F7080901 /* mala.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = mala.mp3; sourceTree = "<group>"; };
+		RNF019A2B3C4D5E6F7080901 /* RepPresets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepPresets.swift; sourceTree = "<group>"; };
+		RNF01AA2B3C4D5E6F7080901 /* FormatDuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormatDuration.swift; sourceTree = "<group>"; };
+		RNF01BA2B3C4D5E6F7080901 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		RNF01CA2B3C4D5E6F7080901 /* AdjustPracticePill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdjustPracticePill.swift; sourceTree = "<group>"; };
+		RNF01DA2B3C4D5E6F7080901 /* PracticeAdjustSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeAdjustSheet.swift; sourceTree = "<group>"; };
+		RNF01EA2B3C4D5E6F7080901 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		RNF01FA2B3C4D5E6F7080901 /* SessionRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRecord.swift; sourceTree = "<group>"; };
+		RNF020A2B3C4D5E6F7080901 /* PracticeStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeStats.swift; sourceTree = "<group>"; };
+		RNF021A2B3C4D5E6F7080901 /* SessionFinishedSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionFinishedSnapshot.swift; sourceTree = "<group>"; };
+		RNF022A2B3C4D5E6F7080901 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		RNF023A2B3C4D5E6F7080901 /* PracticeProgressCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeProgressCard.swift; sourceTree = "<group>"; };
+		RNF024A2B3C4D5E6F7080901 /* SessionCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCompleteView.swift; sourceTree = "<group>"; };
+		RNF025A2B3C4D5E6F7080901 /* RepitSubscription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepitSubscription.swift; sourceTree = "<group>"; };
+		RNF026A2B3C4D5E6F7080901 /* SubscriptionAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionAccess.swift; sourceTree = "<group>"; };
+		RNF027A2B3C4D5E6F7080901 /* DisplayName.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayName.swift; sourceTree = "<group>"; };
+		RNF028A2B3C4D5E6F7080901 /* OnboardingMiniCircle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingMiniCircle.swift; sourceTree = "<group>"; };
+		RNF029A2B3C4D5E6F7080901 /* OnboardingRhythmDemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingRhythmDemoView.swift; sourceTree = "<group>"; };
+		RNF02AA2B3C4D5E6F7080901 /* OnboardingTapAlongView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingTapAlongView.swift; sourceTree = "<group>"; };
+		RNF02BA2B3C4D5E6F7080901 /* OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
+		RNF02CA2B3C4D5E6F7080901 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		RNF02DA2B3C4D5E6F7080901 /* PaywallPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallPlan.swift; sourceTree = "<group>"; };
+		RNF02EA2B3C4D5E6F7080901 /* SubscriptionConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionConfig.swift; sourceTree = "<group>"; };
+		RNF02FA2B3C4D5E6F7080901 /* SubscriptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionService.swift; sourceTree = "<group>"; };
+		RNF030A2B3C4D5E6F7080901 /* TrialReminderBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrialReminderBanner.swift; sourceTree = "<group>"; };
+		RNF032A2B3C4D5E6F7080901 /* AppLockService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLockService.swift; sourceTree = "<group>"; };
+		RNF033A2B3C4D5E6F7080901 /* UnlockWelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnlockWelcomeView.swift; sourceTree = "<group>"; };
+		RNF034A2B3C4D5E6F7080901 /* FocusLockOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusLockOverlayView.swift; sourceTree = "<group>"; };
+		RNF035A2B3C4D5E6F7080901 /* ReminderTimeFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderTimeFormat.swift; sourceTree = "<group>"; };
+		RNF036A2B3C4D5E6F7080901 /* ReminderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderService.swift; sourceTree = "<group>"; };
+		RNF037A2B3C4D5E6F7080901 /* PracticeDeepLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeDeepLink.swift; sourceTree = "<group>"; };
+		RNF038A2B3C4D5E6F7080901 /* DeepLinkRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeepLinkRouter.swift; sourceTree = "<group>"; };
+		RNF039A2B3C4D5E6F7080901 /* WidgetAppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetAppGroup.swift; sourceTree = "<group>"; };
+		RNF03AA2B3C4D5E6F7080901 /* WidgetDataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetDataStore.swift; sourceTree = "<group>"; };
+		RNF03BA2B3C4D5E6F7080901 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		RNF03CA2B3C4D5E6F7080901 /* Repit.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Repit.entitlements; sourceTree = "<group>"; };
+		RNF03DA2B3C4D5E6F7080901 /* Repit.debug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Repit.debug.entitlements; sourceTree = "<group>"; };
+		RNF03EA2B3C4D5E6F7080901 /* PracticeIntention.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeIntention.swift; sourceTree = "<group>"; };
+		RNFTEST001A2B3C4D5E6F70809 /* CoreLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreLogicTests.swift; sourceTree = "<group>"; };
+		RNPTXTEST001A2B3C4D5E6F70809 /* RepitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RepitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		RWE001WIDGET000000000001 /* RepitWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RepitWidget.entitlements; sourceTree = "<group>"; };
+		RWF001WIDGET000000000001 /* RepitWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepitWidget.swift; sourceTree = "<group>"; };
+		RWI001WIDGET000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		RWP001WIDGET000000000001 /* RepitWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RepitWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		RNP003A2B3C4D5E6F7080901 /* Repit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Repit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		RNFMW001A2B3C4D5E6F70809 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				RNB031A2B3C4D5E6F7080901 /* RevenueCat in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		RWF3PWIDGET000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		RNFMWTEST001A2B3C4D5E6F708 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		RNG000A2B3C4D5E6F7080901 = {
+			isa = PBXGroup;
+			children = (
+				RNG001A2B3C4D5E6F7080901 /* Repit */,
+				RWGT001WIDGET000000000001 /* RepitWidget */,
+				RNGTEST001A2B3C4D5E6F70809 /* RepitTests */,
+				RNGPRODA2B3C4D5E6F708090 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		RNGPRODA2B3C4D5E6F708090 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				RNP003A2B3C4D5E6F7080901 /* Repit.app */,
+				RWP001WIDGET000000000001 /* RepitWidgetExtension.appex */,
+				RNPTXTEST001A2B3C4D5E6F70809 /* RepitTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		RNG001A2B3C4D5E6F7080901 /* Repit */ = {
+			isa = PBXGroup;
+			children = (
+				RNG002A2B3C4D5E6F7080901 /* App */,
+				RNG003A2B3C4D5E6F7080901 /* DesignSystem */,
+				RNG009A2B3C4D5E6F7080901 /* Domain */,
+				RNG00AA2B3C4D5E6F7080901 /* Services */,
+				RNG004A2B3C4D5E6F7080901 /* Models */,
+				RNG005A2B3C4D5E6F7080901 /* Persistence */,
+				RNG006A2B3C4D5E6F7080901 /* Features */,
+				RNG008A2B3C4D5E6F7080901 /* Resources */,
+				RNF03CA2B3C4D5E6F7080901 /* Repit.entitlements */,
+				RNF03DA2B3C4D5E6F7080901 /* Repit.debug.entitlements */,
+			);
+			path = Repit;
+			sourceTree = "<group>";
+		};
+		RNG002A2B3C4D5E6F7080901 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				RNF001A2B3C4D5E6F7080901 /* RepitApp.swift */,
+				RNF002A2B3C4D5E6F7080901 /* RootView.swift */,
+				RNF038A2B3C4D5E6F7080901 /* DeepLinkRouter.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		RNG003A2B3C4D5E6F7080901 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				RNF004A2B3C4D5E6F7080901 /* RepitTheme.swift */,
+				RNF040A2B3C4D5E6F7080901 /* BrandRingView.swift */,
+				RNF005A2B3C4D5E6F7080901 /* SuccessPulseModifier.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		RNG004A2B3C4D5E6F7080901 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				RNF006A2B3C4D5E6F7080901 /* PracticeSettings.swift */,
+				RNF01FA2B3C4D5E6F7080901 /* SessionRecord.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		RNG005A2B3C4D5E6F7080901 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				RNF007A2B3C4D5E6F7080901 /* RepitModelContainer.swift */,
+				RNF008A2B3C4D5E6F7080901 /* SettingsBootstrap.swift */,
+				RNF01BA2B3C4D5E6F7080901 /* SettingsStore.swift */,
+				RNF022A2B3C4D5E6F7080901 /* SessionStore.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		RNG006A2B3C4D5E6F7080901 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				RNG00BA2B3C4D5E6F7080901 /* Timer */,
+				RNG00DA2B3C4D5E6F7080901 /* Adjust */,
+				RNG00EA2B3C4D5E6F7080901 /* Settings */,
+				RNG00FA2B3C4D5E6F7080901 /* SessionComplete */,
+				RNG010A2B3C4D5E6F7080901 /* Progress */,
+				RNG011A2B3C4D5E6F7080901 /* Onboarding */,
+				RNG012A2B3C4D5E6F7080901 /* Paywall */,
+				RNG013A2B3C4D5E6F7080901 /* Security */,
+				RNG007A2B3C4D5E6F7080901 /* Shell */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		RNG011A2B3C4D5E6F7080901 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				RNF028A2B3C4D5E6F7080901 /* OnboardingMiniCircle.swift */,
+				RNF029A2B3C4D5E6F7080901 /* OnboardingRhythmDemoView.swift */,
+				RNF02AA2B3C4D5E6F7080901 /* OnboardingTapAlongView.swift */,
+				RNF02BA2B3C4D5E6F7080901 /* OnboardingFlowView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		RNG012A2B3C4D5E6F7080901 /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				RNF02CA2B3C4D5E6F7080901 /* PaywallView.swift */,
+				RNF030A2B3C4D5E6F7080901 /* TrialReminderBanner.swift */,
+			);
+			path = Paywall;
+			sourceTree = "<group>";
+		};
+		RNG013A2B3C4D5E6F7080901 /* Security */ = {
+			isa = PBXGroup;
+			children = (
+				RNF033A2B3C4D5E6F7080901 /* UnlockWelcomeView.swift */,
+				RNF034A2B3C4D5E6F7080901 /* FocusLockOverlayView.swift */,
+			);
+			path = Security;
+			sourceTree = "<group>";
+		};
+		RNG00FA2B3C4D5E6F7080901 /* SessionComplete */ = {
+			isa = PBXGroup;
+			children = (
+				RNF024A2B3C4D5E6F7080901 /* SessionCompleteView.swift */,
+			);
+			path = SessionComplete;
+			sourceTree = "<group>";
+		};
+		RNG010A2B3C4D5E6F7080901 /* Progress */ = {
+			isa = PBXGroup;
+			children = (
+				RNF023A2B3C4D5E6F7080901 /* PracticeProgressCard.swift */,
+			);
+			path = Progress;
+			sourceTree = "<group>";
+		};
+		RNG00DA2B3C4D5E6F7080901 /* Adjust */ = {
+			isa = PBXGroup;
+			children = (
+				RNF01CA2B3C4D5E6F7080901 /* AdjustPracticePill.swift */,
+				RNF01DA2B3C4D5E6F7080901 /* PracticeAdjustSheet.swift */,
+			);
+			path = Adjust;
+			sourceTree = "<group>";
+		};
+		RNG00EA2B3C4D5E6F7080901 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				RNF01EA2B3C4D5E6F7080901 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		RNG009A2B3C4D5E6F7080901 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				RNF013A2B3C4D5E6F7080901 /* SessionPhase.swift */,
+				RNF014A2B3C4D5E6F7080901 /* TickSound.swift */,
+				RNF015A2B3C4D5E6F7080901 /* TimerEngine.swift */,
+				RNF019A2B3C4D5E6F7080901 /* RepPresets.swift */,
+				RNF01AA2B3C4D5E6F7080901 /* FormatDuration.swift */,
+				RNF020A2B3C4D5E6F7080901 /* PracticeStats.swift */,
+				RNF021A2B3C4D5E6F7080901 /* SessionFinishedSnapshot.swift */,
+				RNF025A2B3C4D5E6F7080901 /* RepitSubscription.swift */,
+				RNF026A2B3C4D5E6F7080901 /* SubscriptionAccess.swift */,
+				RNF027A2B3C4D5E6F7080901 /* DisplayName.swift */,
+				RNF02DA2B3C4D5E6F7080901 /* PaywallPlan.swift */,
+				RNF035A2B3C4D5E6F7080901 /* ReminderTimeFormat.swift */,
+				RNF037A2B3C4D5E6F7080901 /* PracticeDeepLink.swift */,
+				RNF03EA2B3C4D5E6F7080901 /* PracticeIntention.swift */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		RNG00AA2B3C4D5E6F7080901 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				RNF016A2B3C4D5E6F7080901 /* TickSoundPlayer.swift */,
+				RNF017A2B3C4D5E6F7080901 /* HapticFeedback.swift */,
+				RNF02EA2B3C4D5E6F7080901 /* SubscriptionConfig.swift */,
+				RNF02FA2B3C4D5E6F7080901 /* SubscriptionService.swift */,
+				RNF032A2B3C4D5E6F7080901 /* AppLockService.swift */,
+				RNF036A2B3C4D5E6F7080901 /* ReminderService.swift */,
+				RNF039A2B3C4D5E6F7080901 /* WidgetAppGroup.swift */,
+				RNF03AA2B3C4D5E6F7080901 /* WidgetDataStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		RNG00BA2B3C4D5E6F7080901 /* Timer */ = {
+			isa = PBXGroup;
+			children = (
+				RNF010A2B3C4D5E6F7080901 /* TimerView.swift */,
+				RNF011A2B3C4D5E6F7080901 /* TimerViewModel.swift */,
+				RNF012A2B3C4D5E6F7080901 /* TimerCircleView.swift */,
+			);
+			path = Timer;
+			sourceTree = "<group>";
+		};
+		RNG007A2B3C4D5E6F7080901 /* Shell */ = {
+			isa = PBXGroup;
+			children = (
+				RNF003A2B3C4D5E6F7080901 /* ContentView.swift */,
+			);
+			path = Shell;
+			sourceTree = "<group>";
+		};
+		RNG008A2B3C4D5E6F7080901 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				RNF009A2B3C4D5E6F7080901 /* Assets.xcassets */,
+				RNG00CA2B3C4D5E6F7080901 /* Sounds */,
+				RNF03BA2B3C4D5E6F7080901 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		RNGTEST001A2B3C4D5E6F70809 /* RepitTests */ = {
+			isa = PBXGroup;
+			children = (
+				RNFTEST001A2B3C4D5E6F70809 /* CoreLogicTests.swift */,
+			);
+			path = RepitTests;
+			sourceTree = "<group>";
+		};
+		RWGT001WIDGET000000000001 /* RepitWidget */ = {
+			isa = PBXGroup;
+			children = (
+				RWF001WIDGET000000000001 /* RepitWidget.swift */,
+				RWI001WIDGET000000000001 /* Info.plist */,
+				RWE001WIDGET000000000001 /* RepitWidget.entitlements */,
+			);
+			path = RepitWidget;
+			sourceTree = "<group>";
+		};
+		RNG00CA2B3C4D5E6F7080901 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				RNF018A2B3C4D5E6F7080901 /* mala.mp3 */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		RNT001A2B3C4D5E6F7080901 /* Repit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = RNCL002A2B3C4D5E6F708090 /* Build configuration list for PBXNativeTarget "Repit" */;
+			buildPhases = (
+				RNS001A2B3C4D5E6F7080901 /* Sources */,
+				RNFMW001A2B3C4D5E6F70809 /* Frameworks */,
+				RNR001A2B3C4D5E6F7080901 /* Resources */,
+				RWEM001WIDGET000000000001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				RWD001WIDGET000000000001 /* PBXTargetDependency */,
+			);
+			name = Repit;
+			packageProductDependencies = (
+				RNPKGPROD001A2B3C4D5E6F7080901 /* RevenueCat */,
+			);
+			productName = Repit;
+			productReference = RNP003A2B3C4D5E6F7080901 /* Repit.app */;
+			productType = "com.apple.product-type.application";
+		};
+		RWT001WIDGET000000000001 /* RepitWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = RWBCL001WIDGET000000000001 /* Build configuration list for PBXNativeTarget "RepitWidgetExtension" */;
+			buildPhases = (
+				RWS001WIDGET000000000001 /* Sources */,
+				RWF3PWIDGET000000000001 /* Frameworks */,
+				RWR001WIDGET000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RepitWidgetExtension;
+			productName = RepitWidgetExtension;
+			productReference = RWP001WIDGET000000000001 /* RepitWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		RNTST001A2B3C4D5E6F7080901 /* RepitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = RNCLTEST001A2B3C4D5E6F70809 /* Build configuration list for PBXNativeTarget "RepitTests" */;
+			buildPhases = (
+				RNSTEST001A2B3C4D5E6F70809 /* Sources */,
+				RNFMWTEST001A2B3C4D5E6F708 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				RWDTEST001A2B3C4D5E6F70809 /* PBXTargetDependency */,
+			);
+			name = RepitTests;
+			productName = RepitTests;
+			productReference = RNPTXTEST001A2B3C4D5E6F70809 /* RepitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		RNP001A2B3C4D5E6F7080901 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					RNT001A2B3C4D5E6F7080901 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					RWT001WIDGET000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					RNTST001A2B3C4D5E6F7080901 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = RNT001A2B3C4D5E6F7080901;
+					};
+				};
+			};
+			buildConfigurationList = RNCL001A2B3C4D5E6F708090 /* Build configuration list for PBXProject "Repit" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = RNG000A2B3C4D5E6F7080901;
+			packageReferences = (
+				RNPKGREF001A2B3C4D5E6F7080901 /* XCRemoteSwiftPackageReference "purchases-ios" */,
+			);
+			productRefGroup = RNGPRODA2B3C4D5E6F708090 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				RNT001A2B3C4D5E6F7080901 /* Repit */,
+				RWT001WIDGET000000000001 /* RepitWidgetExtension */,
+				RNTST001A2B3C4D5E6F7080901 /* RepitTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		RNR001A2B3C4D5E6F7080901 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				RNB009A2B3C4D5E6F7080901 /* Assets.xcassets in Resources */,
+				RNB018A2B3C4D5E6F7080901 /* mala.mp3 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		RWR001WIDGET000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		RWS001WIDGET000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				RWB002WIDGET000000000001 /* RepitWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		RNS001A2B3C4D5E6F7080901 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				RNB001A2B3C4D5E6F7080901 /* RepitApp.swift in Sources */,
+				RNB002A2B3C4D5E6F7080901 /* RootView.swift in Sources */,
+				RNB003A2B3C4D5E6F7080901 /* ContentView.swift in Sources */,
+				RNB004A2B3C4D5E6F7080901 /* RepitTheme.swift in Sources */,
+				RNB040A2B3C4D5E6F7080901 /* BrandRingView.swift in Sources */,
+				RNB005A2B3C4D5E6F7080901 /* SuccessPulseModifier.swift in Sources */,
+				RNB006A2B3C4D5E6F7080901 /* PracticeSettings.swift in Sources */,
+				RNB007A2B3C4D5E6F7080901 /* RepitModelContainer.swift in Sources */,
+				RNB008A2B3C4D5E6F7080901 /* SettingsBootstrap.swift in Sources */,
+				RNB010A2B3C4D5E6F7080901 /* TimerView.swift in Sources */,
+				RNB011A2B3C4D5E6F7080901 /* TimerViewModel.swift in Sources */,
+				RNB012A2B3C4D5E6F7080901 /* TimerCircleView.swift in Sources */,
+				RNB013A2B3C4D5E6F7080901 /* SessionPhase.swift in Sources */,
+				RNB014A2B3C4D5E6F7080901 /* TickSound.swift in Sources */,
+				RNB015A2B3C4D5E6F7080901 /* TimerEngine.swift in Sources */,
+				RNB016A2B3C4D5E6F7080901 /* TickSoundPlayer.swift in Sources */,
+				RNB017A2B3C4D5E6F7080901 /* HapticFeedback.swift in Sources */,
+				RNB019A2B3C4D5E6F7080901 /* RepPresets.swift in Sources */,
+				RNB01AA2B3C4D5E6F7080901 /* FormatDuration.swift in Sources */,
+				RNB01BA2B3C4D5E6F7080901 /* SettingsStore.swift in Sources */,
+				RNB01CA2B3C4D5E6F7080901 /* AdjustPracticePill.swift in Sources */,
+				RNB01DA2B3C4D5E6F7080901 /* PracticeAdjustSheet.swift in Sources */,
+				RNB01EA2B3C4D5E6F7080901 /* SettingsView.swift in Sources */,
+				RNB01FA2B3C4D5E6F7080901 /* SessionRecord.swift in Sources */,
+				RNB020A2B3C4D5E6F7080901 /* PracticeStats.swift in Sources */,
+				RNB021A2B3C4D5E6F7080901 /* SessionFinishedSnapshot.swift in Sources */,
+				RNB022A2B3C4D5E6F7080901 /* SessionStore.swift in Sources */,
+				RNB023A2B3C4D5E6F7080901 /* PracticeProgressCard.swift in Sources */,
+				RNB024A2B3C4D5E6F7080901 /* SessionCompleteView.swift in Sources */,
+				RNB025A2B3C4D5E6F7080901 /* RepitSubscription.swift in Sources */,
+				RNB026A2B3C4D5E6F7080901 /* SubscriptionAccess.swift in Sources */,
+				RNB027A2B3C4D5E6F7080901 /* DisplayName.swift in Sources */,
+				RNB028A2B3C4D5E6F7080901 /* OnboardingMiniCircle.swift in Sources */,
+				RNB029A2B3C4D5E6F7080901 /* OnboardingRhythmDemoView.swift in Sources */,
+				RNB02AA2B3C4D5E6F7080901 /* OnboardingTapAlongView.swift in Sources */,
+				RNB02BA2B3C4D5E6F7080901 /* OnboardingFlowView.swift in Sources */,
+				RNB02CA2B3C4D5E6F7080901 /* PaywallView.swift in Sources */,
+				RNB02DA2B3C4D5E6F7080901 /* PaywallPlan.swift in Sources */,
+				RNB02EA2B3C4D5E6F7080901 /* SubscriptionConfig.swift in Sources */,
+				RNB02FA2B3C4D5E6F7080901 /* SubscriptionService.swift in Sources */,
+				RNB030A2B3C4D5E6F7080901 /* TrialReminderBanner.swift in Sources */,
+				RNB032A2B3C4D5E6F7080901 /* AppLockService.swift in Sources */,
+				RNB033A2B3C4D5E6F7080901 /* UnlockWelcomeView.swift in Sources */,
+				RNB034A2B3C4D5E6F7080901 /* FocusLockOverlayView.swift in Sources */,
+				RNB035A2B3C4D5E6F7080901 /* ReminderTimeFormat.swift in Sources */,
+				RNB036A2B3C4D5E6F7080901 /* ReminderService.swift in Sources */,
+				RNB037A2B3C4D5E6F7080901 /* PracticeDeepLink.swift in Sources */,
+				RNB038A2B3C4D5E6F7080901 /* DeepLinkRouter.swift in Sources */,
+				RNB039A2B3C4D5E6F7080901 /* WidgetAppGroup.swift in Sources */,
+				RNB03AA2B3C4D5E6F7080901 /* WidgetDataStore.swift in Sources */,
+				RNB03BA2B3C4D5E6F7080901 /* PracticeIntention.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		RNSTEST001A2B3C4D5E6F70809 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				RNBTEST001A2B3C4D5E6F70809 /* CoreLogicTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		RWD001WIDGET000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = RWT001WIDGET000000000001 /* RepitWidgetExtension */;
+			targetProxy = RWC001WIDGET000000000001 /* PBXContainerItemProxy */;
+		};
+		RWDTEST001A2B3C4D5E6F70809 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = RNT001A2B3C4D5E6F7080901 /* Repit */;
+			targetProxy = RWCPTEST001A2B3C4D5E6F70809 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		RNC001A2B3C4D5E6F7080901 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				REVENUECAT_IOS_API_KEY = "";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		RNC002A2B3C4D5E6F7080901 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				REVENUECAT_IOS_API_KEY = "";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		RNC003A2B3C4D5E6F7080901 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Repit/Repit.debug.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_TESTABILITY = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Repit/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Repit;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.health-and-fitness";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock Repit with Face ID or Touch ID";
+				INFOPLIST_KEY_RevenueCatAPIKey = "$(REVENUECAT_IOS_API_KEY)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oobaretin.repit.native.dev;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		RNC004A2B3C4D5E6F7080901 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Repit/Repit.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Repit/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Repit;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.health-and-fitness";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock Repit with Face ID or Touch ID";
+				INFOPLIST_KEY_RevenueCatAPIKey = "$(REVENUECAT_IOS_API_KEY)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.repit.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		RNC005WIDGET000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = RepitWidget/RepitWidget.debug.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RepitWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oobaretin.repit.native.dev.RepitWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		RNC006WIDGET000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = RepitWidget/RepitWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RepitWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.repit.app.RepitWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		RNCTESTDBG001A2B3C4D5E6F70809 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.oobaretin.repit.native.dev.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Repit.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Repit";
+			};
+			name = Debug;
+		};
+		RNCTESTREL001A2B3C4D5E6F70809 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.repit.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Repit.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Repit";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		RNCL001A2B3C4D5E6F708090 /* Build configuration list for PBXProject "Repit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				RNC001A2B3C4D5E6F7080901 /* Debug */,
+				RNC002A2B3C4D5E6F7080901 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		RNCL002A2B3C4D5E6F708090 /* Build configuration list for PBXNativeTarget "Repit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				RNC003A2B3C4D5E6F7080901 /* Debug */,
+				RNC004A2B3C4D5E6F7080901 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		RWBCL001WIDGET000000000001 /* Build configuration list for PBXNativeTarget "RepitWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				RNC005WIDGET000000000001 /* Debug */,
+				RNC006WIDGET000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		RNCLTEST001A2B3C4D5E6F70809 /* Build configuration list for PBXNativeTarget "RepitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				RNCTESTDBG001A2B3C4D5E6F70809 /* Debug */,
+				RNCTESTREL001A2B3C4D5E6F70809 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		RNPKGREF001A2B3C4D5E6F7080901 /* XCRemoteSwiftPackageReference "purchases-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		RNPKGPROD001A2B3C4D5E6F7080901 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = RNPKGREF001A2B3C4D5E6F7080901 /* XCRemoteSwiftPackageReference "purchases-ios" */;
+			productName = RevenueCat;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = RNP001A2B3C4D5E6F7080901 /* Project object */;
+}

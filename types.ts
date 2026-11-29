@@ -68,11 +68,6 @@ export interface SettingsPageProps {
   onRestorePurchases: () => Promise<{ success: boolean; error?: string }>;
   isTimerActive: boolean;
   totalSessions: number;
-  totalReps: number;
-  currentStreak: number;
-  longestStreak: number;
-  repsThisWeek: number;
-  sessionHistory: SessionRecord[];
   customPresets: CustomPreset[];
   practiceIntention: string;
   setPracticeIntention: (value: string) => void;

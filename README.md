@@ -1,25 +1,44 @@
 # Repit
 
-A mindfulness repetition timer for mantra practice, affirmations, and breath counting — built for iOS and web.
+A calm repetition timer for japa mantra, mala counting, and breath rounds — **private, on-device, no account.**
 
-## Features
+## iOS app (primary) — Repit Native
 
-- **Repetition timer** — configurable target count and interval
-- **Quick presets** — 27, 54, 108, 1000
-- **Sounds** — Ten calming ticks (Traditional / Bright / Soft) or silent
-- **Haptic feedback** — light tap on each rep (iOS)
-- **Session tracking** — lifetime sessions and reps
-- **iOS native shell** — Capacitor with keep-awake, safe areas, status bar
+**SwiftUI · iOS 17+ · SwiftData**
 
-## Development
+Native source lives in **[`RepitNative/`](RepitNative/README.md)**. This is the target for TestFlight and the App Store (v **2.0.0**).
+
+```bash
+open RepitNative/Repit.xcodeproj
+```
+
+1. Scheme **Repit** → iPhone Simulator or device  
+2. **Signing & Capabilities** → your team (Debug: `com.oobaretin.repit.native.dev`)  
+3. **Run** (⌘R) · **Test** (⌘U) for unit tests  
+
+Full setup (RevenueCat, widget, deep links): [RepitNative/README.md](RepitNative/README.md) · [docs/repit-native-migration.md](docs/repit-native-migration.md)
+
+## Features (native v2)
+
+- Repetition timer with presets **27 / 54 / 108 / 1000**
+- Tick sounds: **Mala, Gong, Crystal, Bowl**, or silent
+- Haptics, practice mode (focus lock), Face ID app lock
+- Onboarding tap-along · **3 free sessions** · **3-day** intro trial (RevenueCat)
+- Streaks, session history, home-screen **widget** (`repit://practice?start=1`)
+- Daily practice **local reminders**
+
+## Legacy — Capacitor + React
+
+The **`ios/`** Capacitor shell and Vite web app are **deprecated** for new work but kept for reference and browser QA.
 
 ```bash
 npm install
-npm run dev          # web dev server at http://localhost:3000
-npm run build        # production web build
-npm run build:ios    # build + sync to ios/
-npm run open:ios     # open Xcode project
+npm run dev          # web preview (localhost:3000)
+npm run build:ios    # legacy Capacitor sync
+npm run open:ios     # ios/App/App.xcworkspace
 ```
+
+See **[docs/capacitor-legacy.md](docs/capacitor-legacy.md)** and **[ios/DEPRECATED.md](ios/DEPRECATED.md)**.
 
 ### Node on this machine
 
@@ -29,30 +48,29 @@ If `node` is not on your PATH:
 export PATH="$HOME/Repeat2/.tools/node-v22.17.0-darwin-x64/bin:$PATH"
 ```
 
-## iOS build
-
-Xcode is installed at `~/Downloads/Xcode.app` on this machine. Before building:
+### Legacy iOS build (Capacitor)
 
 ```bash
-source scripts/ios-env.sh
+source scripts/ios-env.sh   # if Xcode is not in /Applications
 npm run build:ios
 npm run open:ios
 ```
 
-Or open manually: `ios/App/App.xcworkspace` (use the **workspace**, not the `.xcodeproj`).
+## Shared assets & docs
 
-### In Xcode
+| Resource | Location |
+|----------|----------|
+| App icon / brand | [`brand/`](brand/README.md) — `npm run generate:icons` (legacy sync) |
+| App Store copy | [docs/app-store-copy.md](docs/app-store-copy.md) |
+| Screenshots | [docs/screenshot-guide.md](docs/screenshot-guide.md) |
+| Privacy policy | [https://oobaretin.github.io/Repit/](https://oobaretin.github.io/Repit/) |
+| QA | [docs/qa-test-report.md](docs/qa-test-report.md) |
 
-1. Open **App.xcworkspace**
-2. Select the **App** target → **Signing & Capabilities**
-3. Choose your **Team** (Apple ID)
-4. Pick a simulator (e.g. iPhone 16) or connect your iPhone
-5. Press **Run** (▶)
-
-If Xcode is moved to Applications:
+### Logic verification
 
 ```bash
-export DEVELOPER_DIR="/Applications/Xcode.app/Contents/Developer"
+npm run verify              # Capacitor-era script (28 checks)
+# Native parity: RepitNative → Product → Test (⌘U)
 ```
 
 ## App identity
@@ -60,35 +78,13 @@ export DEVELOPER_DIR="/Applications/Xcode.app/Contents/Developer"
 | Field | Value |
 |-------|-------|
 | **App name** | Repit |
-| **Bundle ID** | com.repit.app |
+| **Bundle ID (store)** | `com.repit.app` |
+| **Bundle ID (native debug)** | `com.oobaretin.repit.native.dev` |
 | **Category** | Health & Fitness |
 
-## App icon
+## Versions
 
-The primary logo (open ring mark) lives in `brand/`. Regenerate icons with:
-
-```bash
-npm run generate:icons
-npm run build:ios
-```
-
-See [brand/README.md](brand/README.md) for details.
-
-## App Store & privacy (pre-submission)
-
-Draft materials live in [`docs/`](docs/):
-
-- [App Store copy & keywords](docs/app-store-copy.md)
-- [Screenshot guide](docs/screenshot-guide.md)
-- [Privacy policy](https://oobaretin.github.io/Repit/) — hosted on **GitHub Pages** from [`docs/index.html`](docs/index.html)
-- [QA test report](docs/qa-test-report.md)
-
-Verify core timer logic:
-
-```bash
-node scripts/verify-core-flows.mjs
-```
-
-## Version
-
-Current release: **1.1.0**
+| Stack | Version | Notes |
+|-------|---------|-------|
+| **Repit Native** | **2.0.0** | SwiftUI — primary |
+| Capacitor + web | 1.1.0 | Legacy (`package.json`) |

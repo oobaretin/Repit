@@ -149,4 +149,4 @@ Can ship Phase B as “8 sounds” if you want a smaller v1.5.
 | Silent | 1 | None |
 | **Total** | **11** | **10 playable + None** |
 
-All included in **7-day trial** and **subscription** — full access, no extras to unlock.
+All included in **3-day trial** and **subscription** — full access, no extras to unlock.

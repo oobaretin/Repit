@@ -6,8 +6,6 @@ interface ConfigPillProps {
   summary: string;
   onPress: () => void;
   intention?: string;
-  currentStreak?: number;
-  repsThisWeek?: number;
   isNewPractitioner?: boolean;
 }
 
@@ -15,17 +13,8 @@ const ConfigPill: React.FC<ConfigPillProps> = ({
   summary,
   onPress,
   intention = '',
-  currentStreak = 0,
-  repsThisWeek = 0,
   isNewPractitioner = false,
 }) => {
-  const statsLine = [
-    currentStreak > 0 ? `${currentStreak}-day streak` : '',
-    repsThisWeek > 0 ? `${repsThisWeek.toLocaleString()} reps this week` : '',
-  ]
-    .filter(Boolean)
-    .join(' · ');
-
   return (
     <button
       type="button"
@@ -40,9 +29,6 @@ const ConfigPill: React.FC<ConfigPillProps> = ({
         ) : null}
         {intention ? (
           <p className="mt-1 truncate text-xs italic text-cyan-300/70">&ldquo;{intention}&rdquo;</p>
-        ) : null}
-        {statsLine ? (
-          <p className="mt-1 truncate text-xs text-gray-500">{statsLine}</p>
         ) : null}
       </div>
       <ChevronRightIcon className="h-4 w-4 shrink-0 text-gray-500" />
