@@ -1,10 +1,11 @@
 # Repit — Core Flow QA Report
 
-**Date:** August 7, 2026  
-**Version:** 1.1.0  
-**Build:** `npm run build:ios` (passing)
+| Stack | Version | Primary build | Last automated run |
+|-------|---------|---------------|-------------------|
+| **Repit Native (SwiftUI)** | **2.0.0** | `RepitNative/Repit.xcodeproj` (scheme **Repit**) | **November 29, 2026** |
+| Legacy Capacitor + web | 1.1.0 | `npm run build:ios` | August 7, 2026 |
 
-**Tester context:** No paid Apple Developer account yet · No physical iPhone (Simulator + browser only)
+**Tester context:** No paid Apple Developer account yet · Simulator (**BNW Dev**) + browser · no physical iPhone
 
 **Privacy policy:** Live at [https://oobaretin.github.io/Repit/](https://oobaretin.github.io/Repit/) (verified August 7, 2026)
 
@@ -20,9 +21,19 @@ npm run qa        # verify + browser Tier 1
 npm run qa:browser  # Playwright only (requires: npx playwright install chromium)
 ```
 
-**Repit Native (SwiftUI):** Same logic is covered in `RepitNative/RepitTests` — run **Product → Test** in Xcode or see `RepitNative/README.md`.
+**Repit Native (SwiftUI):** Same logic is covered in `RepitNative/RepitTests` — run **Product → Test** (⌘U) in Xcode on **BNW Dev** (CLI `xcodebuild test` may hang if CoreSimulator is unhealthy — prefer Xcode).
 
-### Logic checks (`npm run verify`)
+### Logic checks (`npm run verify`) — November 29, 2026 (native pre-flight)
+
+| Check | Result |
+|-------|--------|
+| All 28 core flows | ✓ Pass |
+
+### `RepitTests` parity (`CoreLogicTests`)
+
+Same cases as `npm run verify` (timer, streaks, free-session gate, deep links, focus-lock hold 1.2s). **Run ⌘U** on simulator to record XCTest pass for sign-off.
+
+### Logic checks (`npm run verify`) — August 7, 2026 (legacy baseline)
 
 | Check | Result |
 |-------|--------|
@@ -157,29 +168,54 @@ Good for copy, layout, settings, paywall UI — not native animation parity.
 ## Repit Native (SwiftUI v2.0) — manual QA
 
 **Project:** `RepitNative/Repit.xcodeproj` · scheme **Repit** · iOS 17+  
-**Automated:** `RepitTests` / **⌘U** (or `npm run verify` for shared logic)
+**Automated baseline:** `npm run verify` ✓ (Nov 29) · **`RepitTests` / ⌘U** — run in Xcode for XCTest sign-off
 
 Use **27 reps · 0.5s** for fast passes; finish one full **108 · 1.5s** session before sign-off.
 
-| # | Flow | Expected | Pass |
-|---|------|----------|------|
-| 1 | Fresh install / erase sim | Onboarding → tap-along (3 taps) → optional name | [ ] |
-| 2 | First session | No paywall on session 1 start; complete sheet + streak line | [ ] |
-| 3 | Free limit | Sessions 2–3 work; session 4 **start** shows paywall (3-day trial copy) | [ ] |
-| 4 | DEBUG purchase | Without RevenueCat key, paywall simulates premium; unlimited sessions | [ ] |
-| 5 | Timer | Start / pause / resume / complete; progress ring; circle hint text | [ ] |
-| 6 | Adjust sheet | Idle pill → reps, interval, sound; link to full settings | [ ] |
-| 7 | Sounds + None | Mala, Gong, Crystal, Bowl audible in sim; None = haptics only | [ ] |
-| 8 | Focus lock | Auto lock on run; hold ~1.2s to exit; session not reset | [ ] |
-| 9 | App lock | Settings lock on leave → welcome / Face ID on return (device for Face ID) | [ ] |
-| 10 | Reminder | Toggle + time in settings; notification permission prompt | [ ] |
-| 11 | Widget | After a session, add home widget; stats update; tap → `repit://practice?start=1` autostart | [ ] |
-| 12 | Deep link (sim) | `xcrun simctl openurl booted 'repit://practice?start=1'` starts or paywall | [ ] |
-| 13 | Background | App background → timer pauses | [ ] |
+### Monetization copy spot-check (static — Nov 29)
+
+| Check | Source | Pass |
+|-------|--------|------|
+| 3-day trial in titles / CTA | `RepitSubscription.introductoryTrialDays` (= 3) | ✓ |
+| Plan detail “3 days free…” | `PaywallPlan.detail` | ✓ |
+| Prices $24.99 / $4.99 | `PaywallPlan.priceLabel` | ✓ |
+| Privacy link | `RepitSubscription.privacyPolicyURL` → paywall footer | ✓ |
+| Terms (Apple Standard EULA) | `RepitSubscription.termsOfUseURL` → paywall footer | ✓ |
+| DEBUG simulate (no `Secrets.xcconfig`) | `SubscriptionService` `devMode` + orange preview banner | ✓ code |
+
+Confirm **#3–#4** once in sim: paywall after session 4 **start**, tap **Start 3-day free trial**, preview banner visible.
+
+### Simulator walk (flows 1–13)
+
+| # | Flow | Expected | Auto | Sim |
+|---|------|----------|------|-----|
+| 1 | Fresh install / erase sim | Onboarding → tap-along (3 taps) → optional name | — | [ ] |
+| 2 | First session | No paywall on session 1 start; complete sheet + streak line | gate logic ✓ | [ ] |
+| 3 | Free limit | Sessions 2–3 work; session 4 **start** shows paywall (3-day trial copy) | gate + copy ✓ | [ ] |
+| 4 | DEBUG purchase | Without RevenueCat key, paywall simulates premium; unlimited sessions | ✓ | [ ] confirm tap |
+| 5 | Timer | Start / pause / resume / complete; progress ring; circle hint text | timer logic ✓ | [ ] |
+| 6 | Adjust sheet | Idle pill → reps, interval, sound; link to full settings | — | [ ] |
+| 7 | Sounds + None | Mala, Gong, Crystal, Bowl audible in sim; None = haptics only | 5 sounds ✓ | [ ] audio |
+| 8 | Focus lock | Auto lock on run; hold ~1.2s to exit; session not reset | 1.2s ✓ | [ ] |
+| 9 | App lock | Settings lock on leave → welcome / Face ID on return (device for Face ID) | — | [ ] |
+| 10 | Reminder | Toggle + time in settings; notification permission prompt | parsing ✓ | [ ] |
+| 11 | Widget | After a session, add home widget; stats update; tap → autostart | — | [ ] |
+| 12 | Deep link (sim) | `xcrun simctl openurl booted 'repit://practice?start=1'` starts or paywall | parse ✓ | [ ] |
+| 13 | Background | App background → timer pauses | — | [ ] |
 
 **Simulator verified (BNW Dev):** App installs and launches — November 29, 2026.
 
-**Notes:** Personal Team may show **widget zeros** until App Group `group.com.oobaretin.repit.native.dev` is enabled ([ios-widget-setup.md](ios-widget-setup.md)).
+**Widget (#11):** On Personal Team, widget may show **zeros** until App Group `group.com.oobaretin.repit.native.dev` is enabled ([ios-widget-setup.md](ios-widget-setup.md)). Deep link **#12** can still be validated without live widget stats.
+
+**Quick sim commands**
+
+```bash
+# Erase for flow #1 (pick your device UUID)
+xcrun simctl erase <DEVICE_UUID>
+
+# Deep link (booted simulator)
+xcrun simctl openurl booted 'repit://practice?start=1'
+```
 
 ---
 
@@ -207,7 +243,8 @@ Paid **Apple Developer Program** enrollment is **paused for now** — focus on s
 
 ## Sign-off
 
-- [x] Automated logic verification (28 checks)
+- [x] Automated logic verification (28 checks) — re-run **Nov 29, 2026** (native pre-flight)
+- [ ] RepitTests in Xcode (⌘U) — same 28 checks as XCTest
 - [x] Automated browser Tier 1 (15 checks)
 - [x] UX quick wins + adjust sheet + onboarding tap-along
 - [x] Freemium (3 free sessions) + post-session polish
@@ -215,7 +252,7 @@ Paid **Apple Developer Program** enrollment is **paused for now** — focus on s
 - [x] Privacy policy live at GitHub Pages
 - [x] App Store screenshots regenerated
 - [x] Tier 2 Simulator checklist (10/10 — August 7, 2026)
-- [ ] Repit Native manual QA (checklist above — in progress)
+- [ ] Repit Native manual QA (sim column 1–13 — auto/code baseline done Nov 29)
 - [ ] Tier 3 device pass (blocked — no iPhone)
 - [ ] Subscription sandbox (blocked — no Developer account)
 
