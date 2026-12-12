@@ -26,6 +26,17 @@ xcodebuild -project Repit.xcodeproj -scheme Repit \
 
 If the disk is nearly full, clear **Derived Data** (Xcode → Settings → Locations) or `rm -rf ~/Library/Developer/Xcode/DerivedData/Repit-*` before resolving Swift packages.
 
+### “Missing package product ‘RevenueCat’”
+
+Xcode’s package graph is out of date (CLI can still build). From repo root:
+
+```bash
+./scripts/diagnose-repit-native-spm.sh   # optional — writes .cursor/debug-a5c2d4.log
+cd RepitNative && xcodebuild -resolvePackageDependencies -project Repit.xcodeproj -scheme Repit
+```
+
+In Xcode (with **RepitNative/Repit.xcodeproj** open): **File → Packages → Reset Package Caches**, then **Resolve Package Versions**, then **Product → Clean Build Folder** (⇧⌘K) and **Run**.
+
 The scheme builds **Repit** and embeds **RepitWidgetExtension** (home-screen widget).
 
 ### App icon

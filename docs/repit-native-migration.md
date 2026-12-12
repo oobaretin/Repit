@@ -11,7 +11,7 @@
 | Location | `RepitNative/` (primary); Capacitor **deprecated** — see [capacitor-legacy.md](capacitor-legacy.md) |
 | Web | Not shipped; Vite app kept for browser QA only |
 | Data import | None |
-| Sounds | Mala, Gong, Crystal, Bowl, None (parity with Capacitor) |
+| Sounds | **Mala** only; legacy stored values map to Mala |
 | App lock | Face ID / device passcode on return (same as today) |
 | Subscriptions | **$24.99/year** · **$4.99/month**; **3-day** intro on both (App Store Connect) |
 | EULA | [Apple Standard EULA](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) on paywall |

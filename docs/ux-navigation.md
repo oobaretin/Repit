@@ -8,7 +8,7 @@
 |---------|--------|
 | Circle | Start · pause · resume · complete practice |
 | **Progress** card (after first session) | Opens **Settings** (recent sessions at top) |
-| **Adjust practice** pill | Quick sheet: reps, interval, sound, haptics |
+| **Adjust practice** pill | Quick sheet: reps, interval, haptics (Mala tick is fixed) |
 | Header **gear** (idle / paused) | **Settings** |
 | Header **lock** (session active) | Enter practice mode (focus lock) |
 
@@ -16,7 +16,7 @@
 
 | Sheet | Contents |
 |-------|----------|
-| **Adjust practice** | Presets, interval, sound; link to reminder / lock / subscription |
+| **Adjust practice** | Presets, interval, haptics; link to reminder / lock / subscription |
 | **Settings** | Recent sessions, mantra, haptics, focus & app lock, reminder, restore purchases |
 
 ## Overlays (same window, no push)

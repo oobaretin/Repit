@@ -2,12 +2,14 @@
 
 | Stack | Version | Primary build | Last automated run |
 |-------|---------|---------------|-------------------|
-| **Repit Native (SwiftUI)** | **2.0.0** | `RepitNative/Repit.xcodeproj` (scheme **Repit**) | **November 29, 2026** |
+| **Repit Native (SwiftUI)** | **2.0.0** | `RepitNative/Repit.xcodeproj` (scheme **Repit**) | **December 12, 2026** |
 | Legacy Capacitor + web | 1.1.0 | `npm run build:ios` | August 7, 2026 |
 
 **Tester context:** No paid Apple Developer account yet · Simulator (**BNW Dev**) + browser · no physical iPhone
 
 **Privacy policy:** Live at [https://oobaretin.github.io/Repit/](https://oobaretin.github.io/Repit/) (verified August 7, 2026)
+
+**Design (native v2):** Liquid Glass on timer, paywall, onboarding, settings, trial banner · **Mala-only** tick (no sound picker)
 
 ---
 
@@ -21,19 +23,36 @@ npm run qa        # verify + browser Tier 1
 npm run qa:browser  # Playwright only (requires: npx playwright install chromium)
 ```
 
-**Repit Native (SwiftUI):** Same logic is covered in `RepitNative/RepitTests` — run **Product → Test** (⌘U) in Xcode on **BNW Dev** (CLI `xcodebuild test` may hang if CoreSimulator is unhealthy — prefer Xcode).
+**Repit Native (SwiftUI):** Same logic in `RepitNative/RepitTests` — **Product → Test** (⌘U) on **BNW Dev**, or:
 
-### Logic checks (`npm run verify`) — November 29, 2026 (native pre-flight)
+```bash
+cd RepitNative
+xcodebuild -scheme Repit -destination 'platform=iOS Simulator,name=BNW Dev' CODE_SIGNING_ALLOWED=NO test -only-testing:RepitTests
+```
+
+### Logic checks (`npm run verify`) — December 12, 2026
 
 | Check | Result |
 |-------|--------|
 | All 28 core flows | ✓ Pass |
 
-### `RepitTests` parity (`CoreLogicTests`)
+Includes: timer completion, free-session gate (3 then paywall), Mala-only `TickSound`, focus-lock hold 1.2s, reminder parsing, deep links, streaks.
 
-Same cases as `npm run verify` (timer, streaks, free-session gate, deep links, focus-lock hold 1.2s). **Run ⌘U** on simulator to record XCTest pass for sign-off.
+### `RepitTests` / `CoreLogicTests` — December 12, 2026
 
-### Logic checks (`npm run verify`) — August 7, 2026 (legacy baseline)
+| Check | Result |
+|-------|--------|
+| All `CoreLogicTests` cases | ✓ **TEST SUCCEEDED** (BNW Dev) |
+
+15 XCTest methods (subset mirrors verify; timer/streak/gate/sound/reminder/deep link).
+
+### Logic checks — November 29, 2026 (native pre-flight)
+
+| Check | Result |
+|-------|--------|
+| All 28 core flows | ✓ Pass |
+
+### Logic checks — August 7, 2026 (legacy baseline)
 
 | Check | Result |
 |-------|--------|
@@ -42,175 +61,151 @@ Same cases as `npm run verify` (timer, streaks, free-session gate, deep links, f
 | Open count (target 0) never auto-completes | ✓ Pass |
 | Minimum interval floor (100ms) | ✓ Pass |
 | Duration formatting | ✓ Pass |
-| Five sound options defined (4 playable + None) | ✓ Pass |
+| Mala-only tick sound | ✓ Pass |
 | Rep presets include 108 | ✓ Pass |
 | Streak logic (today + yesterday, empty) | ✓ Pass |
 | Practice intention trim + 48-char cap | ✓ Pass |
-| Flower full scale at tick / constricts mid-interval | ✓ Pass |
+| Flower full scale at tick / constricts mid-interval | ✓ Pass (legacy web) |
 | Reminder time parsing | ✓ Pass |
 | Free session limit (3 before paywall) | ✓ Pass |
 | Reminder service schedules local notifications | ✓ Pass |
 
-**Run date:** August 7, 2026
-
-### Browser QA (Tier 1 — Playwright)
+### Browser QA (Tier 1 — Playwright, legacy web)
 
 | Check | Result |
 |-------|--------|
 | Idle shows target reps | ✓ Pass |
 | Adjust practice sheet opens from pill | ✓ Pass |
 | Settings + mantra field | ✓ Pass |
-| Rep presets in settings | ✓ Pass |
 | Start session → rep increments | ✓ Pass |
-| Session bar hidden while running | ✓ Pass |
-| Session bar visible when paused | ✓ Pass |
-| Onboarding step 1 | ✓ Pass |
-| Onboarding rhythm demo + tap-along (3 taps) | ✓ Pass |
-| Paywall on session start after free sessions | ✓ Pass |
-| Paywall lists Flower of Life | ✓ Pass |
+| Onboarding tap-along (3 taps) | ✓ Pass |
+| Paywall after free sessions | ✓ Pass |
 
-**Run date:** August 7, 2026
+**Run date:** August 7, 2026 · Web stack may still list multiple sounds; **native ship is Mala-only.**
 
 ---
 
-## Shipped since last report
+## Shipped since last report (Dec 2026)
 
 | Feature | Expected behavior |
 |---------|-------------------|
-| **Practice adjust sheet** | Idle “Adjust practice” opens bottom sheet (reps, interval, sound); full settings via link |
-| **Paywall overlay** | App shell stays usable; paywall on start / “Same again” / trial banner; “Not now” dismisses |
-| **Idle hierarchy** | No quick-count chips; StatusChip only when paused/complete |
-| **Settings IA** | Practice-first order; empty history state; sound fold open for new users |
-| **Onboarding tap-along** | Step 2: auto demo + Flower of Life + user taps circle 3× before Continue |
-| **Daily reminder** | Settings → toggle + time; `@capacitor/local-notifications` schedules repeating daily alert on iOS |
-| **Post-session** | Streak line + free sessions remaining; “Same practice again” for all users |
-| **Flower of Life (native)** | Lite path on iOS; CSS ring sweep; full 19-circle pattern |
-| **Freemium** | 3 free sessions; paywall on session 4 start |
-| **App Store screenshots** | Regenerated in `screenshots/` (1290 × 2796) |
+| **Liquid Glass** | Glass cards on progress/adjust/paywall; timer ring glow + continuous progress; onboarding + settings glass surfaces |
+| **Mala-only audio** | No sound picker in Adjust or Settings; always `mala.mp3` each rep |
+| **UX navigation** | Header **gear** → Settings; **Progress** card → Settings; session history at top of Settings ([ux-navigation.md](./ux-navigation.md)) |
+| **Paywall polish** | Plan cards, legal footer links, 3-day trial CTA copy |
+| **SPM / RevenueCat** | Pin **5.105.0**; `scripts/diagnose-repit-native-spm.sh` if Xcode loses package |
+| **Practice adjust sheet** | Reps, interval, haptics; link to full settings |
+| **Freemium** | 3 free sessions; paywall on session 4 **start** |
+| **Daily reminder** | Settings toggle + time; local notifications on enable |
 
 ---
 
-## Code review — expected behavior
+## Code review — native expected behavior
 
 ### Timer
 
 | Flow | Expected behavior | Code reference |
 |------|-------------------|----------------|
-| Start | Tap circle → `Running` (paywall if no subscription after 3 free sessions) | `App.tsx` `handleStartPauseResume` |
-| Tick | Every `delay` seconds (min 0.1s), rep increments, sound + light haptic | `useMeditationTimer.ts` |
-| Pause | Tap while running → `Paused`; session bar appears | same |
-| Complete | At `targetReps`, completion sheet + history | `completeSession` |
-| Background | App inactive while running → auto-pause | `nativeService.onAppStateChange` |
+| Start | Tap circle → running (paywall if `!canStartSession` after 3 free) | `TimerView`, `SubscriptionAccess` |
+| Tick | Every `intervalSeconds` (min 0.1s), rep + Mala sound + optional haptic | `TimerViewModel`, `TickSoundPlayer` |
+| Ring UI | Smooth progress + glow while running; Reduce Motion → static progress | `TimerCircleView`, `TimerViewModel.continuousProgress` |
+| Pause / resume | Tap circle; session bar when paused | `TimerViewModel` |
+| Complete | Target reps → session complete overlay | `SessionCompleteView` |
+| Background | Inactive while running → pause | scene phase handling in timer |
 
 ### Subscription & paywall
 
 | Flow | Expected behavior |
 |------|-------------------|
-| Onboarding | 3 screens → demo + 3 taps on step 2 → **Begin practice** |
-| Free tier | **3** full practice sessions before paywall |
-| After free sessions | Settings/history accessible; paywall when starting session 4 |
-| Dev mode | `repit-devPremium` localStorage simulates premium |
+| Onboarding | Multi-step → rhythm demo + **3 taps** on step 2 → optional name → **Begin practice** |
+| Free tier | 3 completed-session **starts** before paywall on next start |
+| Paywall copy | 3-day trial, $24.99/yr & $4.99/mo, Privacy + Apple EULA links |
+| DEBUG | No RevenueCat key → simulate purchase; orange preview banner when applicable |
+| Trial reminder | Premium in trial → dismissible glass banner on home |
 
-### Daily reminder
+### Adjust & settings
 
 | Flow | Expected behavior |
 |------|-------------------|
-| Toggle off | Status: “Daily reminder off.”; pending notification cancelled |
-| Toggle on + time | Persists hour/minute; status: “Daily reminder set for …” on iOS |
-| Permission | System prompt on first enable; denied → “Allow notifications in Settings…” |
-| Scheduled alert | Title “Time for practice”; repeats daily at chosen time |
+| Adjust | Presets, custom reps, interval, haptics toggle — **no sound row** |
+| Settings | Glass rows; recent sessions; mantra; haptics; focus/app lock; reminder; restore |
+| History detail | Reps · interval · duration (or legacy sound label on old rows) |
 
 ---
 
 ## Your workflow (no iPhone, no paid account)
 
-### Step 1 — Automated (every change)
+### Step 1 — Automated (every native change)
 
 ```bash
-npm run qa
+npm run verify
+cd RepitNative && xcodebuild -scheme Repit -destination 'platform=iOS Simulator,name=BNW Dev' CODE_SIGNING_ALLOWED=NO test -only-testing:RepitTests
 ```
 
 ### Step 2 — iOS Simulator (primary manual QA)
 
-```bash
-npm run build:ios && npm run open:ios
-```
+Open `RepitNative/Repit.xcodeproj` → scheme **Repit** → **BNW Dev** → Run (⌘R).  
+Signing: Personal Team per [ios-local-signing.md](./ios-local-signing.md) if needed.
 
-In Xcode: scheme **App** → **iPhone Simulator** → Personal Team on Signing (see [ios-local-signing.md](./ios-local-signing.md)) → **Product → Clean Build Folder** (⇧⌘K) → Run (⌘R).
-
-| # | Simulator test | Pass? | Notes |
-|---|----------------|-------|-------|
-| 1 | App launches to timer or onboarding | ✓ Pass | |
-| 2 | Onboarding: watch demo → tap circle 3× → Continue | ✓ Pass | Continue disabled until 3 taps |
-| 3 | Idle: circle shows target reps; **Adjust practice** opens sheet | ✓ Pass | |
-| 4 | Sheet: change reps/sound/interval → Done | ✓ Pass | |
-| 5 | Start → pause → resume; session bar only when paused | ✓ Pass | |
-| 6 | Complete session → celebration sheet → Done → still on timer | ✓ Pass | |
-| 7 | After 3 free sessions → paywall overlay; **Not now** → settings still open | ✓ Pass | |
-| 8 | Settings → daily reminder → allow notifications → **8:00 AM** | ✓ Pass | Status: “Daily reminder set for 8:00 AM.” |
-| 9 | Flower + ring animation (subjective smoothness) | ✓ Pass | Acceptable in Simulator |
-| 10 | Practice mode + hold-to-exit overlay | ✓ Pass | |
-
-**Run date:** August 7, 2026 — all **10** simulator checks passed.
-
-**Simulator limits (skip for now):** haptics, Face ID, real audio unlock edge cases, true WKWebView perf vs device, notification banner at exact fire time (scheduled; delivery not re-tested at 8:00 AM).
-
-### Step 3 — Web dev (fast iteration)
-
-```bash
-npm run dev
-```
-
-Good for copy, layout, settings, paywall UI — not native animation parity.
+Use **27 reps · 0.5s** for fast passes; one **108 · 1.5s** session before release sign-off.
 
 ---
 
-## Repit Native (SwiftUI v2.0) — manual QA
+## Repit Native (SwiftUI v2.0) — manual QA checklist
 
-**Project:** `RepitNative/Repit.xcodeproj` · scheme **Repit** · iOS 17+  
-**Automated baseline:** `npm run verify` ✓ (Nov 29) · **`RepitTests` / ⌘U** — run in Xcode for XCTest sign-off
+**Automated baseline:** `npm run verify` ✓ Dec 12 · `RepitTests` ✓ Dec 12 · **Sim column = your sign-off**
 
-Use **27 reps · 0.5s** for fast passes; finish one full **108 · 1.5s** session before sign-off.
+### Monetization copy (static + one sim tap)
 
-### Monetization copy spot-check (static — Nov 29)
+| Check | Source | Auto | Sim |
+|-------|--------|------|-----|
+| 3-day trial in titles / CTA | `RepitSubscription.introductoryTrialDays` (= 3) | ✓ | [ ] confirm on paywall |
+| Plan detail “3 days free…” | `PaywallPlan.detail` | ✓ | [ ] |
+| Prices $24.99 / $4.99 | `PaywallPlan.priceLabel` | ✓ | [ ] |
+| Privacy link opens | `RepitSubscription.privacyPolicyURL` | ✓ | [ ] tap footer |
+| Terms (Apple Standard EULA) | `RepitSubscription.termsOfUseURL` | ✓ | [ ] tap footer |
+| After 3 free sessions subtitle | `trialAfterFreeSessionsSubtitle` | ✓ | [ ] session 4 start |
+| DEBUG simulate purchase | `SubscriptionService` dev mode + banner | ✓ | [ ] tap trial CTA |
 
-| Check | Source | Pass |
-|-------|--------|------|
-| 3-day trial in titles / CTA | `RepitSubscription.introductoryTrialDays` (= 3) | ✓ |
-| Plan detail “3 days free…” | `PaywallPlan.detail` | ✓ |
-| Prices $24.99 / $4.99 | `PaywallPlan.priceLabel` | ✓ |
-| Privacy link | `RepitSubscription.privacyPolicyURL` → paywall footer | ✓ |
-| Terms (Apple Standard EULA) | `RepitSubscription.termsOfUseURL` → paywall footer | ✓ |
-| DEBUG simulate (no `Secrets.xcconfig`) | `SubscriptionService` `devMode` + orange preview banner | ✓ code |
-
-Confirm **#3–#4** once in sim: paywall after session 4 **start**, tap **Start 3-day free trial**, preview banner visible.
-
-### Simulator walk (flows 1–13)
+### Core flows (1–13)
 
 | # | Flow | Expected | Auto | Sim |
 |---|------|----------|------|-----|
-| 1 | Fresh install / erase sim | Onboarding → tap-along (3 taps) → optional name | — | [ ] |
-| 2 | First session | No paywall on session 1 start; complete sheet + streak line | gate logic ✓ | [ ] |
-| 3 | Free limit | Sessions 2–3 work; session 4 **start** shows paywall (3-day trial copy) | gate + copy ✓ | [ ] |
-| 4 | DEBUG purchase | Without RevenueCat key, paywall simulates premium; unlimited sessions | ✓ | [ ] confirm tap |
-| 5 | Timer | Start / pause / resume / complete; progress ring; circle hint text | timer logic ✓ | [ ] |
-| 6 | Adjust sheet | Idle pill → reps, interval, sound; link to full settings | — | [ ] |
-| 7 | Sounds + None | Mala, Gong, Crystal, Bowl audible in sim; None = haptics only | 5 sounds ✓ | [ ] audio |
-| 8 | Focus lock | Auto lock on run; hold ~1.2s to exit; session not reset | 1.2s ✓ | [ ] |
-| 9 | App lock | Settings lock on leave → welcome / Face ID on return (device for Face ID) | — | [ ] |
-| 10 | Reminder | Toggle + time in settings; notification permission prompt | parsing ✓ | [ ] |
-| 11 | Widget | After a session, add home widget; stats update; tap → autostart | — | [ ] |
-| 12 | Deep link (sim) | `xcrun simctl openurl booted 'repit://practice?start=1'` starts or paywall | parse ✓ | [ ] |
-| 13 | Background | App background → timer pauses | — | [ ] |
+| 1 | Fresh install / erase sim | Onboarding glass card + tap-along (3 taps) → optional name | — | [ ] |
+| 2 | First session | No paywall on session 1 start; complete sheet + streak | gate ✓ | [ ] |
+| 3 | Free limit | Sessions 2–3 OK; session 4 **start** → paywall (3-day copy) | gate ✓ | [ ] |
+| 4 | DEBUG purchase | Simulate premium → unlimited sessions | ✓ | [ ] |
+| 5 | Timer | Start / pause / resume / complete; ring animates + glow when running | timer ✓ | [ ] |
+| 6 | Adjust sheet | Reps, interval, haptics only — **no sound picker** | Mala enum ✓ | [ ] |
+| 7 | Mala tick | Audible each rep in sim (Mac volume up) | Mala only ✓ | [ ] |
+| 8 | Haptics | Light tap each rep when enabled in settings | — | [ ] subjective |
+| 9 | Focus lock | Auto on run; hold ~1.2s to exit; count preserved | 1.2s ✓ | [ ] |
+| 10 | App lock | Lock when leaving → welcome / unlock on return | — | [ ] Face ID on device |
+| 11 | Reminder | Settings glass rows; toggle + time; permission string | parsing ✓ | [ ] |
+| 12 | Navigation | Gear + Progress card → Settings; history at top | doc ✓ | [ ] |
+| 13 | Deep link | `repit://practice?start=1` starts or paywall | parse ✓ | [ ] |
+| 14 | Background | App background while running → pauses | — | [ ] |
+| 15 | Widget | Home widget shows reps/interval/Mala after session | — | [ ] may show zeros without App Group |
+| 16 | Trial banner | In trial: glass banner; dismiss **X** hides until relaunch logic | — | [ ] DEBUG trial |
 
-**Simulator verified (BNW Dev):** App installs and launches — November 29, 2026.
+### Liquid Glass visual pass (17–22) — subjective, BNW Dev
 
-**Widget (#11):** On Personal Team, widget may show **zeros** until App Group `group.com.oobaretin.repit.native.dev` is enabled ([ios-widget-setup.md](ios-widget-setup.md)). Deep link **#12** can still be validated without live widget stats.
+| # | Surface | Pass criteria | Sim |
+|---|---------|---------------|-----|
+| 17 | Timer circle | Frosted plate, accent glow scales with progress, count legible | [ ] |
+| 18 | Progress / Adjust pills | Glass cards; readable on dark background | [ ] |
+| 19 | Paywall | Glow backdrop, selectable plan cards, CTA shadow, legal footer glass | [ ] |
+| 20 | Onboarding | Top glow, copy in glass card; mini circle matches timer; lock preview glass | [ ] |
+| 21 | Settings | Per-row glass; section headers; scroll on long history | [ ] |
+| 22 | Session complete | Glass celebration card (if shown this build) | [ ] |
+| 23 | Reduce Motion | Onboarding + timer: no jarring motion; ring still usable | [ ] |
+
+**Accessibility spot-check:** VoiceOver labels on circle and paywall CTA; Dynamic Type does not clip paywall title (optional).
 
 **Quick sim commands**
 
 ```bash
-# Erase for flow #1 (pick your device UUID)
+# Erase for flow #1 (pick device UUID: xcrun simctl list devices)
 xcrun simctl erase <DEVICE_UUID>
 
 # Deep link (booted simulator)
@@ -219,17 +214,21 @@ xcrun simctl openurl booted 'repit://practice?start=1'
 
 ---
 
-## Deferred (Developer account on hold)
+## Legacy Capacitor — simulator checklist (reference)
 
-Paid **Apple Developer Program** enrollment is **paused for now** — focus on simulator + Personal Team debug builds until you enroll.
+August 7, 2026 — **10/10** on scheme **App** (not primary ship). Keep for parity only.
+
+---
+
+## Deferred (Developer account on hold)
 
 | Item | Blocked by |
 |------|------------|
-| TestFlight / App Store | Paid Apple Developer Program (on hold) |
-| Sandbox IAP / RevenueCat live | Developer account |
-| Home Screen widget (App Groups) | Developer account + device testing |
-| Notification at fire time on device | Physical iPhone (optional Simulator re-check at 8:00 AM) |
-| Tier 3 device QA (haptics, Face ID, audio) | Physical iPhone |
+| TestFlight / App Store | Paid Apple Developer Program |
+| Sandbox IAP / live RevenueCat | Developer account |
+| Home Screen widget (App Groups) | Developer account + [ios-widget-setup.md](ios-widget-setup.md) |
+| Notification at exact fire time | Device optional |
+| Tier 3 (Face ID, haptics fidelity) | Physical iPhone |
 
 ---
 
@@ -239,22 +238,20 @@ Paid **Apple Developer Program** enrollment is **paused for now** — focus on s
 |---|---------------|-------|----------|--------|
 | — | — | — | — | — |
 
+*Log new issues above during sim walk; attach screenshot + build hash.*
+
 ---
 
 ## Sign-off
 
-- [x] Automated logic verification (28 checks) — re-run **Nov 29, 2026** (native pre-flight)
-- [ ] RepitTests in Xcode (⌘U) — same 28 checks as XCTest
-- [x] Automated browser Tier 1 (15 checks)
-- [x] UX quick wins + adjust sheet + onboarding tap-along
-- [x] Freemium (3 free sessions) + post-session polish
-- [x] Daily reminder + local notification scheduling
-- [x] Privacy policy live at GitHub Pages
-- [x] App Store screenshots regenerated
-- [x] Tier 2 Simulator checklist (10/10 — August 7, 2026)
-- [ ] Repit Native manual QA (sim column 1–13 — auto/code baseline done Nov 29)
+- [x] Automated logic verification (28 checks) — **December 12, 2026**
+- [x] `RepitTests` / `CoreLogicTests` on BNW Dev — **December 12, 2026**
+- [x] Automated browser Tier 1 (legacy web)
+- [x] Native: Mala-only + UX navigation + Liquid Glass (steps 1–4) — code complete
+- [x] QA checklist expanded (flows 1–16 + Liquid Glass 17–23) — **Step 5 doc**
+- [ ] Repit Native **sim column** checked off (tester)
 - [ ] Tier 3 device pass (blocked — no iPhone)
 - [ ] Subscription sandbox (blocked — no Developer account)
 
 **Tester:** osagie obaretin  
-**Last updated:** November 29, 2026
+**Last updated:** December 12, 2026

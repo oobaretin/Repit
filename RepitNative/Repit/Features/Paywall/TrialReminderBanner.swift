@@ -24,10 +24,10 @@ struct TrialReminderBanner: View {
             .accessibilityLabel("Dismiss")
         }
         .padding(RepitTheme.Spacing.m)
-        .background(
+        .repitGlassCard(cornerRadius: 14)
+        .overlay(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(RepitTheme.Colors.accent.opacity(0.12))
-                .overlay(RoundedRectangle(cornerRadius: 14).stroke(RepitTheme.Colors.accent.opacity(0.25)))
+                .strokeBorder(RepitTheme.Colors.accent.opacity(0.25), lineWidth: 1)
         )
     }
 }

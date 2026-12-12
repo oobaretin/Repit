@@ -77,7 +77,7 @@ struct OnboardingRhythmDemoView: View {
 
                 currentRep = rep + 1
                 phaseProgress = 0
-                audio.play(.crystal)
+                audio.play(.mala)
                 HapticFeedback.light()
             }
             demoFinished = true

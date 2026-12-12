@@ -54,7 +54,7 @@ const OnboardingTapAlong: React.FC<OnboardingTapAlongProps> = ({ onComplete }) =
 
     setAnimating(true);
     const startRep = rep;
-    void audioService.playSound(SoundOption.Crystal);
+    void audioService.playSound(SoundOption.Mala);
     void hapticsService.light();
 
     const start = performance.now();

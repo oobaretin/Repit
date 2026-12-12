@@ -12,6 +12,7 @@
 		RNB003A2B3C4D5E6F7080901 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF003A2B3C4D5E6F7080901 /* ContentView.swift */; };
 		RNB004A2B3C4D5E6F7080901 /* RepitTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF004A2B3C4D5E6F7080901 /* RepitTheme.swift */; };
 		RNB040A2B3C4D5E6F7080901 /* BrandRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF040A2B3C4D5E6F7080901 /* BrandRingView.swift */; };
+		RNB041A2B3C4D5E6F7080901 /* LiquidGlassModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF041A2B3C4D5E6F7080901 /* LiquidGlassModifiers.swift */; };
 		RNB005A2B3C4D5E6F7080901 /* SuccessPulseModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF005A2B3C4D5E6F7080901 /* SuccessPulseModifier.swift */; };
 		RNB006A2B3C4D5E6F7080901 /* PracticeSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF006A2B3C4D5E6F7080901 /* PracticeSettings.swift */; };
 		RNB007A2B3C4D5E6F7080901 /* RepitModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = RNF007A2B3C4D5E6F7080901 /* RepitModelContainer.swift */; };
@@ -103,6 +104,7 @@
 		RNF003A2B3C4D5E6F7080901 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		RNF004A2B3C4D5E6F7080901 /* RepitTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepitTheme.swift; sourceTree = "<group>"; };
 		RNF040A2B3C4D5E6F7080901 /* BrandRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandRingView.swift; sourceTree = "<group>"; };
+		RNF041A2B3C4D5E6F7080901 /* LiquidGlassModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassModifiers.swift; sourceTree = "<group>"; };
 		RNF005A2B3C4D5E6F7080901 /* SuccessPulseModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuccessPulseModifier.swift; sourceTree = "<group>"; };
 		RNF006A2B3C4D5E6F7080901 /* PracticeSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSettings.swift; sourceTree = "<group>"; };
 		RNF007A2B3C4D5E6F7080901 /* RepitModelContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepitModelContainer.swift; sourceTree = "<group>"; };
@@ -241,6 +243,7 @@
 			children = (
 				RNF004A2B3C4D5E6F7080901 /* RepitTheme.swift */,
 				RNF040A2B3C4D5E6F7080901 /* BrandRingView.swift */,
+				RNF041A2B3C4D5E6F7080901 /* LiquidGlassModifiers.swift */,
 				RNF005A2B3C4D5E6F7080901 /* SuccessPulseModifier.swift */,
 			);
 			path = DesignSystem;
@@ -575,6 +578,7 @@
 				RNB003A2B3C4D5E6F7080901 /* ContentView.swift in Sources */,
 				RNB004A2B3C4D5E6F7080901 /* RepitTheme.swift in Sources */,
 				RNB040A2B3C4D5E6F7080901 /* BrandRingView.swift in Sources */,
+				RNB041A2B3C4D5E6F7080901 /* LiquidGlassModifiers.swift in Sources */,
 				RNB005A2B3C4D5E6F7080901 /* SuccessPulseModifier.swift in Sources */,
 				RNB006A2B3C4D5E6F7080901 /* PracticeSettings.swift in Sources */,
 				RNB007A2B3C4D5E6F7080901 /* RepitModelContainer.swift in Sources */,
@@ -897,8 +901,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/RevenueCat/purchases-ios";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 5.0.0;
+				kind = exactVersion;
+				version = 5.105.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

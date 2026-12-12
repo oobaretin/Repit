@@ -68,7 +68,7 @@ final class PracticeSettings {
     }
 
     var tickSound: TickSound {
-        get { TickSound(rawValue: tickSoundRaw) ?? .mala }
+        get { TickSound.resolved(rawValue: tickSoundRaw) }
         set { tickSoundRaw = newValue.rawValue }
     }
 }

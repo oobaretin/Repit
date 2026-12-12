@@ -27,6 +27,6 @@ final class SessionRecord {
     }
 
     var tickSound: TickSound {
-        TickSound(rawValue: tickSoundRaw) ?? .mala
+        TickSound.resolved(rawValue: tickSoundRaw)
     }
 }

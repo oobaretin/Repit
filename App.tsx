@@ -241,7 +241,7 @@ const App: React.FC = () => {
   }, [timerState, lockOnLeave]);
 
   const playFeedback = useCallback(async (kind: 'tick' | 'success' | 'tap') => {
-    if (selectedSound !== SoundOption.None) await audioService.playSound(selectedSound);
+    await audioService.playSound(selectedSound);
     if (kind === 'success') await hapticsService.success();
     else if (kind === 'tick') await hapticsService.light();
     else await hapticsService.medium();
@@ -249,7 +249,7 @@ const App: React.FC = () => {
 
   const handleSoundSelection = useCallback(async (sound: SoundOption) => {
     setSelectedSound(sound);
-    if (sound !== SoundOption.None) await audioService.playSound(sound);
+    await audioService.playSound(sound);
     await hapticsService.light();
   }, [setSelectedSound]);
 
@@ -670,8 +670,6 @@ const App: React.FC = () => {
         setTargetReps={setTargetReps}
         delay={delay}
         setDelay={setDelay}
-        selectedSound={selectedSound}
-        onSoundSelect={handleSoundSelection}
         isTimerActive={isTimerActive}
       />
     </main>

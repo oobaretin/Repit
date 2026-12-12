@@ -101,13 +101,10 @@ struct SessionCompleteView: View {
                 }
                 .padding(RepitTheme.Spacing.l)
                 .frame(maxWidth: 400)
-                .background(
+                .repitGlassCard(cornerRadius: 32)
+                .overlay(
                     RoundedRectangle(cornerRadius: 32, style: .continuous)
-                        .fill(Color(red: 3 / 255, green: 7 / 255, blue: 18 / 255, opacity: 0.95))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 32, style: .continuous)
-                                .stroke(successGreen.opacity(0.2), lineWidth: 1)
-                        )
+                        .strokeBorder(successGreen.opacity(0.22), lineWidth: 1)
                 )
                 .padding(.horizontal, RepitTheme.Spacing.m)
                 .padding(.bottom, RepitTheme.Spacing.xl)

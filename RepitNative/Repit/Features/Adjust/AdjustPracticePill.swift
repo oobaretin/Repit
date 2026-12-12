@@ -34,14 +34,7 @@ struct AdjustPracticePill: View {
             }
             .padding(RepitTheme.Spacing.m)
             .frame(maxWidth: .infinity, minHeight: RepitTheme.Spacing.minTouchTarget, alignment: .leading)
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(RepitTheme.Colors.surface)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .stroke(Color.white.opacity(0.06), lineWidth: 1)
-                    )
-            )
+            .repitGlassCard()
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Adjust practice")

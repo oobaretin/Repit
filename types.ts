@@ -6,12 +6,9 @@ export enum TimerState {
   Finished,
 }
 
+/** Single tick sound — Mala bead sample. */
 export enum SoundOption {
   Mala = 'Mala',
-  Gong = 'Gong',
-  Crystal = 'Crystal',
-  Bowl = 'Bowl',
-  None = 'None',
 }
 
 export type AppScreen = 'timer' | 'settings';

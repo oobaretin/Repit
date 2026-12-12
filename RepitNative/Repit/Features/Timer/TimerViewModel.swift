@@ -20,6 +20,11 @@ final class TimerViewModel {
     private var sessionStartedAt: Date?
     private(set) var lastFinishedDurationSec: Int?
 
+    /// Start of the current rep interval (for smooth ring motion).
+    private var intervalAnchor: Date?
+    private var pausedIntervalFraction: Double = 0
+    private(set) var repTickSignal: UInt = 0
+
     init() {
         engine.onTick = { [weak self] in
             self?.handleTick()
@@ -39,6 +44,39 @@ final class TimerViewModel {
     var progressFraction: Double {
         guard targetReps > 0 else { return 0 }
         return min(1, Double(currentRep) / Double(targetReps))
+    }
+
+    /// Ring progress including smooth motion within the current interval (`date` from `TimelineView`).
+    func continuousProgress(at date: Date = .now) -> Double {
+        guard targetReps > 0 else { return 0 }
+        switch phase {
+        case .finished:
+            return 1
+        case .running:
+            let elapsed = date.timeIntervalSince(intervalAnchor ?? date)
+            let partial = min(1, max(0, elapsed / max(intervalSeconds, 0.1)))
+            return min(1, (Double(currentRep) + partial) / Double(targetReps))
+        case .paused:
+            return min(1, (Double(currentRep) + pausedIntervalFraction) / Double(targetReps))
+        case .idle:
+            return currentRep == 0 ? 0 : progressFraction
+        }
+    }
+
+    /// 0…1 glow intensity while running (breathes through each interval).
+    func glowIntensity(at date: Date = .now) -> Double {
+        switch phase {
+        case .running:
+            let elapsed = date.timeIntervalSince(intervalAnchor ?? date)
+            let t = min(1, max(0, elapsed / max(intervalSeconds, 0.1)))
+            return 0.4 + 0.6 * sin(t * .pi)
+        case .finished:
+            return 1
+        case .paused:
+            return 0.55
+        default:
+            return 0.32
+        }
     }
 
     var centerTitle: String {
@@ -89,6 +127,8 @@ final class TimerViewModel {
         engine.stopTicking()
         phase = .idle
         currentRep = 0
+        intervalAnchor = nil
+        pausedIntervalFraction = 0
         sessionStartedAt = nil
         if settings?.hapticsEnabled == true {
             HapticFeedback.medium()
@@ -115,6 +155,9 @@ final class TimerViewModel {
         audio.play(settings.tickSound)
         phase = .running
         currentRep = 0
+        intervalAnchor = Date()
+        pausedIntervalFraction = 0
+        repTickSignal &+= 1
         engine.startTicking(
             intervalSeconds: settings.intervalSeconds,
             targetReps: settings.targetReps,
@@ -124,6 +167,11 @@ final class TimerViewModel {
     }
 
     private func pauseSession() {
+        if let anchor = intervalAnchor {
+            let elapsed = Date().timeIntervalSince(anchor)
+            pausedIntervalFraction = min(1, max(0, elapsed / max(intervalSeconds, 0.1)))
+        }
+        intervalAnchor = nil
         engine.stopTicking()
         phase = .paused
         if settings?.hapticsEnabled == true {
@@ -135,6 +183,8 @@ final class TimerViewModel {
     private func resumeSession() {
         guard let settings else { return }
         phase = .running
+        intervalAnchor = Date()
+        pausedIntervalFraction = 0
         if settings.hapticsEnabled {
             HapticFeedback.medium()
         }
@@ -150,6 +200,8 @@ final class TimerViewModel {
         engine.stopTicking()
         phase = .idle
         currentRep = 0
+        intervalAnchor = nil
+        pausedIntervalFraction = 0
         sessionStartedAt = nil
         lastFinishedDurationSec = nil
         if settings?.hapticsEnabled == true {
@@ -161,6 +213,8 @@ final class TimerViewModel {
     private func handleTick() {
         guard let settings else { return }
         currentRep += 1
+        intervalAnchor = Date()
+        repTickSignal &+= 1
         audio.play(settings.tickSound)
         if settings.hapticsEnabled {
             HapticFeedback.light()
@@ -171,6 +225,9 @@ final class TimerViewModel {
         engine.stopTicking()
         phase = .finished
         currentRep = targetReps
+        intervalAnchor = nil
+        pausedIntervalFraction = 0
+        repTickSignal &+= 1
         pulseSuccess = true
 
         var durationSec: Int?
@@ -194,9 +251,7 @@ final class TimerViewModel {
         if settings?.hapticsEnabled == true {
             HapticFeedback.success()
         }
-        if settings?.tickSound.isAudible == true {
-            audio.play(settings!.tickSound)
-        }
+        audio.play()
         syncIdleTimer()
     }
 

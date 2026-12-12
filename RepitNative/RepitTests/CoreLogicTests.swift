@@ -53,8 +53,10 @@ final class CoreLogicTests: XCTestCase {
   // MARK: - Sounds & presets
 
   func testTickSoundOptions() {
-    XCTAssertEqual(TickSound.allCases.count, 5)
-    XCTAssertEqual(TickSound.allCases.filter(\.isAudible).count, 4)
+    XCTAssertEqual(TickSound.allCases.count, 1)
+    XCTAssertEqual(TickSound.mala.rawValue, "Mala")
+    XCTAssertEqual(TickSound.resolved(rawValue: "None"), .mala)
+    XCTAssertEqual(TickSound.resolved(rawValue: "Gong"), .mala)
   }
 
   func testRepPresetsInclude108() {

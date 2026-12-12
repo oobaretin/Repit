@@ -1,7 +1,6 @@
 
 import React, { useState } from 'react';
 import { REP_PRESETS, SettingsPageProps, SoundOption, MAX_CUSTOM_PRESETS } from '../types';
-import { SOUND_GROUPS, SOUND_HINTS } from '../constants/sounds';
 import { formatDuration } from '../utils/formatDuration';
 import { ChevronLeftIcon, ChevronDownIcon, ChevronUpIcon } from './icons';
 import packageJson from '../package.json';
@@ -10,34 +9,6 @@ import {
   parseReminderTimeInput,
   reminderTimeInputValue,
 } from '../services/reminderService';
-
-const SOUND_GRID_CLASS = {
-  1: 'sound-grid-1',
-  2: 'sound-grid-2',
-  3: 'sound-grid-3',
-} as const;
-
-const SoundButton: React.FC<{
-  option: SoundOption;
-  selected: boolean;
-  onClick: () => void;
-  disabled?: boolean;
-}> = ({ option, selected, onClick, disabled }) => {
-  const isSilent = option === SoundOption.None;
-
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-pressed={selected}
-      className={`sound-chip ${selected ? 'sound-chip--selected' : ''} ${isSilent ? 'sound-chip--silent' : ''}`}
-    >
-      <span className="sound-chip__label">{option}</span>
-      <span className="sound-chip__hint">{SOUND_HINTS[option]}</span>
-    </button>
-  );
-};
 
 const Toggle: React.FC<{
   checked: boolean;
@@ -349,29 +320,6 @@ const SettingsPage: React.FC<SettingsPageProps> = ({
             </p>
           )}
         </section>
-
-        <SettingsFold
-          title="Tick sound"
-          hint="Tap to preview · plays each rep"
-          badge={selectedSound}
-          defaultOpen={totalSessions < 3}
-        >
-          {SOUND_GROUPS.map((group) => (
-            <div key={group.id} className="space-y-2">
-              <p className="settings-group-label">{group.label}</p>
-              <div className={SOUND_GRID_CLASS[group.columns ?? 2]}>
-                {group.options.map((option) => (
-                  <SoundButton
-                    key={option}
-                    option={option}
-                    selected={selectedSound === option}
-                    onClick={() => setSelectedSound(option)}
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
-        </SettingsFold>
 
         <SettingsFold
           title="Preferences"

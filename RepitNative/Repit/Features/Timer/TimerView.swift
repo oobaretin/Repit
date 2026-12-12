@@ -12,7 +12,6 @@ struct TimerView: View {
     @Query private var settingsList: [PracticeSettings]
     @Query(sort: \SessionRecord.completedAt, order: .reverse) private var sessionHistory: [SessionRecord]
     @State private var viewModel = TimerViewModel()
-    @State private var soundPreview = TickSoundPlayer()
     @State private var showAdjustSheet = false
     @State private var showSettings = false
     @State private var showSessionComplete = false
@@ -59,11 +58,9 @@ struct TimerView: View {
                         .tint(RepitTheme.Colors.accent)
                 } else {
                     TimerCircleView(
-                        progress: viewModel.progressFraction,
-                        title: viewModel.centerTitle,
+                        viewModel: viewModel,
                         topCaption: topCaption,
                         bottomHint: bottomHint,
-                        isRunning: viewModel.phase == .running,
                         reduceMotion: reduceMotion,
                         onTap: handleCircleTap
                     )
@@ -227,9 +224,6 @@ struct TimerView: View {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
                             showSettings = true
                         }
-                    },
-                    onPreviewSound: { sound in
-                        soundPreview.play(sound)
                     }
                 )
             }

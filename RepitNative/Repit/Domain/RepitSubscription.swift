@@ -47,7 +47,7 @@ enum RepitSubscription {
 
     static let paywallFeatures = [
         "Unlimited sessions, history & streaks",
-        "Focus lock, tick sounds & Flower of Life breath",
+        "Focus lock, Mala tick sound & calm practice UI",
         "Mantra, haptics & custom presets",
         "Everything on your device — no account",
     ]

@@ -44,6 +44,11 @@ enum RepitTheme {
             .spring(response: 0.5, dampingFraction: 0.72)
         }
 
+        /// Smooth ring fill between Mala ticks (one interval).
+        static var smoothInterval: Animation {
+            .linear(duration: 0.05)
+        }
+
         static func preferred(_ reduceMotion: Bool, _ animation: Animation) -> Animation? {
             reduceMotion ? nil : animation
         }

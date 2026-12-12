@@ -76,7 +76,7 @@ struct PracticeProgressCard: View {
         }
         .padding(RepitTheme.Spacing.m)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(cardBackground)
+        .repitGlassCard()
     }
 
     private var summaryLine: String {
@@ -107,12 +107,4 @@ struct PracticeProgressCard: View {
         )
     }
 
-    private var cardBackground: some View {
-        RoundedRectangle(cornerRadius: 16, style: .continuous)
-            .fill(RepitTheme.Colors.surface)
-            .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(Color.white.opacity(0.06), lineWidth: 1)
-            )
-    }
 }

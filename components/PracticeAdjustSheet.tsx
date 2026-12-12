@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
-import { REP_PRESETS, SoundOption } from '../types';
-import { ALL_SOUND_OPTIONS, SOUND_HINTS } from '../constants/sounds';
+import { REP_PRESETS } from '../types';
 import { formatDuration } from '../utils/formatDuration';
 
 interface PracticeAdjustSheetProps {
@@ -11,8 +10,6 @@ interface PracticeAdjustSheetProps {
   setTargetReps: (reps: number) => void;
   delay: number;
   setDelay: (delay: number) => void;
-  selectedSound: SoundOption;
-  onSoundSelect: (sound: SoundOption) => void;
   isTimerActive: boolean;
 }
 
@@ -24,8 +21,6 @@ const PracticeAdjustSheet: React.FC<PracticeAdjustSheetProps> = ({
   setTargetReps,
   delay,
   setDelay,
-  selectedSound,
-  onSoundSelect,
   isTimerActive,
 }) => {
   useEffect(() => {
@@ -117,27 +112,6 @@ const PracticeAdjustSheet: React.FC<PracticeAdjustSheetProps> = ({
             {targetReps > 0 && (
               <p className="text-xs text-gray-500">~{formatDuration(estimatedSec)} per session</p>
             )}
-          </section>
-
-          <section className="space-y-2">
-            <p className="settings-group-label">Tick sound</p>
-            <div className="grid grid-cols-2 gap-2">
-              {ALL_SOUND_OPTIONS.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => onSoundSelect(option)}
-                  className={`rounded-xl px-3 py-2.5 text-left transition ${
-                    selectedSound === option
-                      ? 'bg-cyan-500/15 text-cyan-200 ring-1 ring-cyan-400/35'
-                      : 'bg-gray-900/60 text-gray-400 ring-1 ring-gray-800/80 active:bg-gray-800/80'
-                  }`}
-                >
-                  <span className="block text-sm font-medium">{option}</span>
-                  <span className="block text-xs text-gray-500">{SOUND_HINTS[option]}</span>
-                </button>
-              ))}
-            </div>
           </section>
 
           <button

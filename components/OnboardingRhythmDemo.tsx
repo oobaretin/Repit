@@ -66,7 +66,7 @@ const OnboardingRhythmDemo: React.FC = () => {
         if (elapsed >= DEMO_INTERVAL_MS && repRef.current < DEMO_TARGET) {
           repRef.current += 1;
           cycleStartRef.current = now;
-          void audioService.playSound(SoundOption.Crystal);
+          void audioService.playSound(SoundOption.Mala);
           void hapticsService.light();
 
           if (repRef.current >= DEMO_TARGET) {

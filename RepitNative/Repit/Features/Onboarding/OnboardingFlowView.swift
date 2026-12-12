@@ -18,6 +18,13 @@ struct OnboardingFlowView: View {
         ZStack {
             RepitTheme.Colors.background.ignoresSafeArea()
 
+            Circle()
+                .fill(RepitGlass.glowGradient)
+                .frame(width: 320, height: 320)
+                .blur(radius: 48)
+                .opacity(0.3)
+                .offset(y: -80)
+
             VStack(spacing: RepitTheme.Spacing.l) {
                 progressDots
                     .padding(.top, RepitTheme.Spacing.l)
@@ -26,19 +33,23 @@ struct OnboardingFlowView: View {
                     VStack(spacing: RepitTheme.Spacing.m) {
                         stepVisuals
 
-                        Text(current.headline)
-                            .font(RepitTheme.Typography.title)
-                            .foregroundStyle(RepitTheme.Colors.textPrimary)
-                            .multilineTextAlignment(.center)
+                        VStack(spacing: RepitTheme.Spacing.m) {
+                            Text(current.headline)
+                                .font(RepitTheme.Typography.title)
+                                .foregroundStyle(RepitTheme.Colors.textPrimary)
+                                .multilineTextAlignment(.center)
 
-                        Text(current.body)
-                            .font(RepitTheme.Typography.body)
-                            .foregroundStyle(RepitTheme.Colors.textSecondary)
-                            .multilineTextAlignment(.center)
+                            Text(current.body)
+                                .font(RepitTheme.Typography.body)
+                                .foregroundStyle(RepitTheme.Colors.textSecondary)
+                                .multilineTextAlignment(.center)
 
-                        if isLast, let prompt = current.namePrompt {
-                            nameField(prompt: prompt, hint: current.nameHint ?? "")
+                            if isLast, let prompt = current.namePrompt {
+                                nameField(prompt: prompt, hint: current.nameHint ?? "")
+                            }
                         }
+                        .padding(RepitTheme.Spacing.m)
+                        .repitGlassCard()
                     }
                     .padding(.horizontal, RepitTheme.Spacing.l)
                     .frame(maxWidth: 440)
@@ -55,6 +66,7 @@ struct OnboardingFlowView: View {
                                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                                     .fill(RepitTheme.Colors.accent)
                             )
+                            .shadow(color: RepitTheme.Colors.accent.opacity(0.4), radius: 12, y: 4)
                     }
                     .buttonStyle(.plain)
                     .disabled(step == 1 && !reduceMotion && !tapAlongDone)
@@ -126,9 +138,12 @@ struct OnboardingFlowView: View {
                 .autocorrectionDisabled()
                 .padding(RepitTheme.Spacing.m)
                 .background(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(Color.black.opacity(0.35))
-                        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.white.opacity(0.08)))
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(.ultraThinMaterial)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .strokeBorder(Color.white.opacity(0.1), lineWidth: 1)
+                        )
                 )
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -158,6 +173,7 @@ struct OnboardingFlowView: View {
 private struct OnboardingBrandMark: View {
     var body: some View {
         BrandRingView(size: 128)
+            .shadow(color: RepitTheme.Colors.accent.opacity(0.4), radius: 20)
     }
 }
 
@@ -165,12 +181,16 @@ private struct OnboardingLockPreview: View {
     var body: some View {
         VStack(spacing: RepitTheme.Spacing.m) {
             ZStack {
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(RepitTheme.Colors.accent.opacity(0.12))
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .fill(.ultraThinMaterial)
                     .frame(width: 96, height: 96)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                            .stroke(RepitTheme.Colors.accent.opacity(0.28), lineWidth: 1)
+                        RoundedRectangle(cornerRadius: 22, style: .continuous)
+                            .fill(RepitTheme.Colors.accent.opacity(0.1))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 22, style: .continuous)
+                            .strokeBorder(RepitGlass.edgeGradient, lineWidth: 1)
                     )
                 Image(systemName: "lock.fill")
                     .font(.system(size: 36))
@@ -181,7 +201,9 @@ private struct OnboardingLockPreview: View {
                 .foregroundStyle(RepitTheme.Colors.textSecondary)
                 .padding(.horizontal, RepitTheme.Spacing.m)
                 .padding(.vertical, RepitTheme.Spacing.xs)
-                .background(Capsule().fill(Color.black.opacity(0.35)))
+                .background(Capsule().fill(.ultraThinMaterial))
         }
+        .padding(RepitTheme.Spacing.m)
+        .repitGlassCard()
     }
 }

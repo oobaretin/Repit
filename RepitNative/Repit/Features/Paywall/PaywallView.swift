@@ -20,8 +20,15 @@ struct PaywallView: View {
         ZStack {
             RepitTheme.Colors.background.ignoresSafeArea()
 
+            Circle()
+                .fill(RepitGlass.glowGradient)
+                .frame(width: 360, height: 360)
+                .blur(radius: 50)
+                .opacity(0.35)
+                .offset(y: -120)
+
             ScrollView {
-                VStack(alignment: .leading, spacing: RepitTheme.Spacing.m) {
+                VStack(alignment: .leading, spacing: RepitTheme.Spacing.l) {
                     if allowsDismiss, let onDismiss {
                         HStack {
                             Spacer()
@@ -31,44 +38,38 @@ struct PaywallView: View {
                         }
                     }
 
-                    VStack(spacing: RepitTheme.Spacing.xs) {
-                        Text(copy.title)
-                            .font(RepitTheme.Typography.title)
-                            .foregroundStyle(RepitTheme.Colors.textPrimary)
-                            .multilineTextAlignment(.center)
-                            .frame(maxWidth: .infinity)
+                    headerBlock
 
-                        Text(copy.subtitle)
-                            .font(RepitTheme.Typography.caption)
-                            .foregroundStyle(RepitTheme.Colors.textSecondary)
-                            .multilineTextAlignment(.center)
-                            .frame(maxWidth: .infinity)
-                    }
-                    .padding(.bottom, RepitTheme.Spacing.xs)
+                    featuresCard
 
-                    ForEach(RepitSubscription.paywallFeatures, id: \.self) { feature in
-                        Label(feature, systemImage: "checkmark")
-                            .font(RepitTheme.Typography.caption)
-                            .foregroundStyle(RepitTheme.Colors.textSecondary)
-                            .labelStyle(PaywallFeatureLabelStyle())
-                    }
-
-                    ForEach(visiblePlans) { plan in
-                        planButton(plan)
-                    }
-
-                    if !showMonthly {
-                        Button("Other plans") { showMonthly = true }
-                            .font(RepitTheme.Typography.caption)
+                    VStack(spacing: RepitTheme.Spacing.s) {
+                        Text("Choose your plan")
+                            .font(RepitTheme.Typography.labelMeta)
                             .foregroundStyle(RepitTheme.Colors.textTertiary)
-                            .frame(maxWidth: .infinity)
+                            .textCase(.uppercase)
+                            .kerning(1.2)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+
+                        ForEach(visiblePlans) { plan in
+                            planButton(plan)
+                        }
+
+                        if !showMonthly {
+                            Button("Other plans") { showMonthly = true }
+                                .font(RepitTheme.Typography.caption)
+                                .foregroundStyle(RepitTheme.Colors.textTertiary)
+                                .frame(maxWidth: .infinity)
+                        }
                     }
 
                     if !errorMessage.isEmpty {
                         Text(errorMessage)
                             .font(RepitTheme.Typography.caption)
                             .foregroundStyle(RepitTheme.Colors.destructive)
-                            .frame(maxWidth: .infinity, alignment: .center)
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity)
+                            .padding(RepitTheme.Spacing.s)
+                            .repitGlassCard(cornerRadius: 12)
                     }
 
                     if subscription.devMode {
@@ -77,18 +78,11 @@ struct PaywallView: View {
                             .foregroundStyle(Color.orange.opacity(0.9))
                             .multilineTextAlignment(.center)
                             .frame(maxWidth: .infinity)
+                            .padding(RepitTheme.Spacing.s)
+                            .repitGlassCard(cornerRadius: 12)
                     }
 
-                    Button(action: handlePurchase) {
-                        Text(busy ? "Please wait…" : RepitSubscription.trialButtonTitle)
-                            .font(RepitTheme.Typography.body.weight(.semibold))
-                            .foregroundStyle(Color(red: 3 / 255, green: 7 / 255, blue: 18 / 255))
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, RepitTheme.Spacing.m)
-                            .background(RoundedRectangle(cornerRadius: 16).fill(RepitTheme.Colors.accent))
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(busy)
+                    primaryCTA
 
                     Button("Restore purchases", action: handleRestore)
                         .font(RepitTheme.Typography.caption)
@@ -96,20 +90,7 @@ struct PaywallView: View {
                         .frame(maxWidth: .infinity)
                         .disabled(busy)
 
-                    Text(RepitSubscription.subscriptionLegal)
-                        .font(.system(size: 11))
-                        .foregroundStyle(RepitTheme.Colors.textTertiary)
-                        .padding(.top, RepitTheme.Spacing.s)
-
-                    HStack(spacing: RepitTheme.Spacing.m) {
-                        Link("Privacy Policy", destination: RepitSubscription.privacyPolicyURL)
-                        Text("·")
-                            .foregroundStyle(RepitTheme.Colors.textTertiary)
-                        Link("Terms of Use (EULA)", destination: RepitSubscription.termsOfUseURL)
-                    }
-                    .font(.system(size: 11))
-                    .foregroundStyle(RepitTheme.Colors.accent.opacity(0.85))
-                    .frame(maxWidth: .infinity)
+                    legalFooter
                 }
                 .padding(RepitTheme.Spacing.l)
                 .frame(maxWidth: 440)
@@ -120,6 +101,79 @@ struct PaywallView: View {
         .task {
             subscription.configureIfNeeded()
         }
+    }
+
+    private var headerBlock: some View {
+        VStack(spacing: RepitTheme.Spacing.s) {
+            BrandRingView(size: 44)
+                .shadow(color: RepitTheme.Colors.accent.opacity(0.35), radius: 14)
+
+            Text(copy.title)
+                .font(RepitTheme.Typography.title)
+                .foregroundStyle(RepitTheme.Colors.textPrimary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+
+            Text(copy.subtitle)
+                .font(RepitTheme.Typography.caption)
+                .foregroundStyle(RepitTheme.Colors.textSecondary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+        }
+        .padding(.vertical, RepitTheme.Spacing.xs)
+    }
+
+    private var featuresCard: some View {
+        VStack(alignment: .leading, spacing: RepitTheme.Spacing.s) {
+            ForEach(RepitSubscription.paywallFeatures, id: \.self) { feature in
+                Label(feature, systemImage: "checkmark")
+                    .font(RepitTheme.Typography.caption)
+                    .foregroundStyle(RepitTheme.Colors.textSecondary)
+                    .labelStyle(PaywallFeatureLabelStyle())
+            }
+        }
+        .padding(RepitTheme.Spacing.m)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .repitGlassCard()
+    }
+
+    private var primaryCTA: some View {
+        Button(action: handlePurchase) {
+            Text(busy ? "Please wait…" : RepitSubscription.trialButtonTitle)
+                .font(RepitTheme.Typography.body.weight(.semibold))
+                .foregroundStyle(Color(red: 3 / 255, green: 7 / 255, blue: 18 / 255))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, RepitTheme.Spacing.m)
+                .background(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(RepitTheme.Colors.accent)
+                )
+                .shadow(color: RepitTheme.Colors.accent.opacity(0.45), radius: 14, y: 4)
+        }
+        .buttonStyle(.plain)
+        .disabled(busy)
+        .opacity(busy ? 0.85 : 1)
+    }
+
+    private var legalFooter: some View {
+        VStack(spacing: RepitTheme.Spacing.s) {
+            Text(RepitSubscription.subscriptionLegal)
+                .font(.system(size: 11))
+                .foregroundStyle(RepitTheme.Colors.textTertiary)
+                .multilineTextAlignment(.center)
+
+            HStack(spacing: RepitTheme.Spacing.m) {
+                Link("Privacy Policy", destination: RepitSubscription.privacyPolicyURL)
+                Text("·")
+                    .foregroundStyle(RepitTheme.Colors.textTertiary)
+                Link("Terms of Use (EULA)", destination: RepitSubscription.termsOfUseURL)
+            }
+            .font(.system(size: 11))
+            .foregroundStyle(RepitTheme.Colors.accent.opacity(0.85))
+            .frame(maxWidth: .infinity)
+        }
+        .padding(RepitTheme.Spacing.m)
+        .repitGlassCard(cornerRadius: 12)
     }
 
     private var copy: (title: String, subtitle: String) {
@@ -136,7 +190,9 @@ struct PaywallView: View {
     private func planButton(_ plan: PaywallPlan) -> some View {
         let selected = selectedPlan == plan
         return Button {
-            selectedPlan = plan
+            withAnimation(RepitTheme.Motion.springSnappy) {
+                selectedPlan = plan
+            }
         } label: {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -150,7 +206,7 @@ struct PaywallView: View {
                         .font(RepitTheme.Typography.labelMeta)
                         .foregroundStyle(RepitTheme.Colors.textTertiary)
                 }
-                Spacer()
+                Spacer(minLength: RepitTheme.Spacing.s)
                 if let badge = plan.badge {
                     Text(badge)
                         .font(.system(size: 10, weight: .semibold))
@@ -162,16 +218,11 @@ struct PaywallView: View {
                 }
             }
             .padding(RepitTheme.Spacing.m)
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(selected ? RepitTheme.Colors.accent.opacity(0.12) : Color.black.opacity(0.25))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .stroke(selected ? RepitTheme.Colors.accent.opacity(0.45) : Color.white.opacity(0.08))
-                    )
-            )
+            .contentShape(RoundedRectangle(cornerRadius: RepitGlass.cornerRadius, style: .continuous))
         }
         .buttonStyle(.plain)
+        .repitGlassSelectableCard(selected: selected)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private func handlePurchase() {

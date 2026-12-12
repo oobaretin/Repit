@@ -55,7 +55,7 @@ struct OnboardingTapAlongView: View {
 
         animating = true
         let startRep = rep
-        audio.play(.crystal)
+        audio.play(.mala)
         HapticFeedback.light()
 
         tapTask?.cancel()

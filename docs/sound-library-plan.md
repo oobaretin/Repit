@@ -2,7 +2,9 @@
 
 Expanded sound picker for a **premium subscription** app — all sounds included for trial and paid users. No in-app sound packs or tiers.
 
-**Current (v1):** 4 options — Mala, Gong, Crystal, None  
+**Shipped (native v2):** **Mala** only. This doc is a historical expansion plan.
+
+**Previous (Capacitor v1):** 4 options — Mala, Gong, Crystal, None  
 **Proposed:** **10 playable sounds + None** (11 total), grouped in Settings
 
 ---

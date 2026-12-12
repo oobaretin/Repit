@@ -16,114 +16,154 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    if recentSessions.isEmpty {
-                        Text("No sessions recorded yet")
-                            .foregroundStyle(RepitTheme.Colors.textTertiary)
-                    } else {
-                        ForEach(Array(recentSessions.prefix(Self.historyDisplayLimit)), id: \.id) { session in
-                            sessionHistoryRow(session)
-                        }
-                    }
-                } header: {
-                    Text("Recent sessions")
-                } footer: {
-                    Text("Day streak uses consecutive calendar days with at least one completed session.")
-                        .font(RepitTheme.Typography.labelMeta)
-                }
+            ZStack {
+                RepitTheme.Colors.background.ignoresSafeArea()
 
-                Section("Practice") {
-                    TextField("Mantra or intention", text: $settings.practiceIntention)
-                        .textInputAutocapitalization(.sentences)
-                        .onChange(of: settings.practiceIntention) { _, newValue in
-                            settings.practiceIntention = PracticeIntention.normalize(newValue)
-                            persist()
-                        }
+                Circle()
+                    .fill(RepitGlass.glowGradient)
+                    .frame(width: 280, height: 280)
+                    .blur(radius: 40)
+                    .opacity(0.22)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .offset(y: -60)
 
-                    Text("Optional — shown during practice")
-                        .font(RepitTheme.Typography.caption)
-                        .foregroundStyle(RepitTheme.Colors.textTertiary)
-                        .listRowBackground(Color.clear)
-                }
-
-                Section("Feedback") {
-                    Toggle("Haptic feedback", isOn: $settings.hapticsEnabled)
-                        .onChange(of: settings.hapticsEnabled) { _, _ in persist() }
-                }
-
-                Section("Focus & security") {
-                    Toggle("Practice mode on start", isOn: $settings.autoFocusLock)
-                        .onChange(of: settings.autoFocusLock) { _, _ in persist() }
-                    Toggle("Lock when leaving app", isOn: $settings.lockOnLeave)
-                        .onChange(of: settings.lockOnLeave) { _, _ in persist() }
-                    Text("Practice mode hides controls while the timer runs. Lock when leaving app requires unlock when you return.")
-                        .font(RepitTheme.Typography.caption)
-                        .foregroundStyle(RepitTheme.Colors.textTertiary)
-                }
-
-                Section("Daily reminder") {
-                    Toggle("Practice reminder", isOn: $settings.reminderEnabled)
-                        .onChange(of: settings.reminderEnabled) { _, _ in
-                            persist()
-                            Task { await syncReminder() }
-                        }
-
-                    Text("Gentle nudge at the same time each day")
-                        .font(RepitTheme.Typography.labelMeta)
-                        .foregroundStyle(RepitTheme.Colors.textTertiary)
-
-                    if settings.reminderEnabled {
-                        DatePicker(
-                            "Reminder time",
-                            selection: reminderTimeBinding,
-                            displayedComponents: .hourAndMinute
-                        )
-                        .datePickerStyle(.compact)
-                    }
-
-                    if !reminderStatusMessage.isEmpty {
-                        Text(reminderStatusMessage)
-                            .font(RepitTheme.Typography.labelMeta)
-                            .foregroundStyle(
-                                reminderStatusMessage.contains("Allow")
-                                    ? RepitTheme.Colors.destructive
-                                    : RepitTheme.Colors.textTertiary
-                            )
-                    }
-                }
-
-                Section("Subscription") {
-                    if settings.isPremium {
-                        Text("Premium active")
-                            .foregroundStyle(RepitTheme.Colors.accent)
-                    }
-                    Button("Restore purchases") {
-                        Task {
-                            _ = await SubscriptionService.shared.restore(
-                                settings: settings,
-                                modelContext: modelContext
-                            )
-                        }
-                    }
-                }
-
-                if let onLockNow {
+                Form {
                     Section {
-                        Button("Lock now", role: .destructive, action: onLockNow)
-                        Text("Require Face ID or tap to unlock before using Repit again.")
+                        if recentSessions.isEmpty {
+                            Text("No sessions recorded yet")
+                                .foregroundStyle(RepitTheme.Colors.textTertiary)
+                                .repitGlassFormSurface()
+                        } else {
+                            ForEach(Array(recentSessions.prefix(Self.historyDisplayLimit)), id: \.id) { session in
+                                sessionHistoryRow(session)
+                                    .repitGlassFormSurface()
+                            }
+                        }
+                    } header: {
+                        settingsSectionHeader("Recent sessions")
+                    } footer: {
+                        Text("Day streak uses consecutive calendar days with at least one completed session.")
                             .font(RepitTheme.Typography.labelMeta)
                             .foregroundStyle(RepitTheme.Colors.textTertiary)
                     }
+
+                    Section {
+                        TextField("Mantra or intention", text: $settings.practiceIntention)
+                            .textInputAutocapitalization(.sentences)
+                            .onChange(of: settings.practiceIntention) { _, newValue in
+                                settings.practiceIntention = PracticeIntention.normalize(newValue)
+                                persist()
+                            }
+                            .repitGlassFormSurface()
+
+                        Text("Optional — shown during practice")
+                            .font(RepitTheme.Typography.caption)
+                            .foregroundStyle(RepitTheme.Colors.textTertiary)
+                            .listRowBackground(Color.clear)
+                    } header: {
+                        settingsSectionHeader("Practice")
+                    }
+
+                    Section {
+                        Toggle("Haptic feedback", isOn: $settings.hapticsEnabled)
+                            .onChange(of: settings.hapticsEnabled) { _, _ in persist() }
+                            .repitGlassFormSurface()
+                    } header: {
+                        settingsSectionHeader("Feedback")
+                    }
+
+                    Section {
+                        Toggle("Practice mode on start", isOn: $settings.autoFocusLock)
+                            .onChange(of: settings.autoFocusLock) { _, _ in persist() }
+                            .repitGlassFormSurface()
+                        Toggle("Lock when leaving app", isOn: $settings.lockOnLeave)
+                            .onChange(of: settings.lockOnLeave) { _, _ in persist() }
+                            .repitGlassFormSurface()
+                        Text("Practice mode hides controls while the timer runs. Lock when leaving app requires unlock when you return.")
+                            .font(RepitTheme.Typography.caption)
+                            .foregroundStyle(RepitTheme.Colors.textTertiary)
+                            .listRowBackground(Color.clear)
+                    } header: {
+                        settingsSectionHeader("Focus & security")
+                    }
+
+                    Section {
+                        Toggle("Practice reminder", isOn: $settings.reminderEnabled)
+                            .onChange(of: settings.reminderEnabled) { _, _ in
+                                persist()
+                                Task { await syncReminder() }
+                            }
+                            .repitGlassFormSurface()
+
+                        if settings.reminderEnabled {
+                            DatePicker(
+                                "Reminder time",
+                                selection: reminderTimeBinding,
+                                displayedComponents: .hourAndMinute
+                            )
+                            .datePickerStyle(.compact)
+                            .repitGlassFormSurface()
+                        }
+
+                        if !reminderStatusMessage.isEmpty {
+                            Text(reminderStatusMessage)
+                                .font(RepitTheme.Typography.labelMeta)
+                                .foregroundStyle(
+                                    reminderStatusMessage.contains("Allow")
+                                        ? RepitTheme.Colors.destructive
+                                        : RepitTheme.Colors.textTertiary
+                                )
+                                .repitGlassFormSurface()
+                        }
+                    } header: {
+                        settingsSectionHeader("Daily reminder")
+                    } footer: {
+                        Text("Gentle nudge at the same time each day")
+                            .font(RepitTheme.Typography.labelMeta)
+                            .foregroundStyle(RepitTheme.Colors.textTertiary)
+                    }
+
+                    Section {
+                        if settings.isPremium {
+                            Text("Premium active")
+                                .foregroundStyle(RepitTheme.Colors.accent)
+                                .repitGlassFormSurface()
+                        }
+                        Button("Restore purchases") {
+                            Task {
+                                _ = await SubscriptionService.shared.restore(
+                                    settings: settings,
+                                    modelContext: modelContext
+                                )
+                            }
+                        }
+                        .repitGlassFormSurface()
+                    } header: {
+                        settingsSectionHeader("Subscription")
+                    }
+
+                    if let onLockNow {
+                        Section {
+                            Button("Lock now", role: .destructive, action: onLockNow)
+                                .repitGlassFormSurface()
+                            Text("Require Face ID or tap to unlock before using Repit again.")
+                                .font(RepitTheme.Typography.labelMeta)
+                                .foregroundStyle(RepitTheme.Colors.textTertiary)
+                                .listRowBackground(Color.clear)
+                        } header: {
+                            settingsSectionHeader("Security")
+                        }
+                    }
                 }
+                .scrollContentBackground(.hidden)
+                .listSectionSpacing(RepitTheme.Spacing.m)
             }
-            .scrollContentBackground(.hidden)
-            .background(RepitTheme.Colors.background)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
+                        .fontWeight(.semibold)
                 }
             }
             .task {
@@ -132,6 +172,14 @@ struct SettingsView: View {
             }
         }
         .preferredColorScheme(.dark)
+    }
+
+    private func settingsSectionHeader(_ title: String) -> some View {
+        Text(title)
+            .font(RepitTheme.Typography.labelMeta)
+            .foregroundStyle(RepitTheme.Colors.textTertiary)
+            .textCase(.uppercase)
+            .kerning(1.1)
     }
 
     private var reminderTimeBinding: Binding<Date> {

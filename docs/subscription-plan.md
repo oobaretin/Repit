@@ -183,7 +183,7 @@ Shown after the **third free session** (and when trial expires, or when starting
 
 - Unlimited repetition sessions  
 - Focus lock & Face ID app lock  
-- Four calming tick sounds (Mala, Gong, Crystal, Bowl, or silent)  
+- Mala tick sound each rep  
 - Haptic feedback on every rep  
 - Practice history, streaks & custom presets  
 - Everything on your device — no account  

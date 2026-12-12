@@ -21,7 +21,7 @@ Full setup (RevenueCat, widget, deep links): [RepitNative/README.md](RepitNative
 ## Features (native v2)
 
 - Repetition timer with presets **27 / 54 / 108 / 1000**
-- Tick sounds: **Mala, Gong, Crystal, Bowl**, or silent
+- Tick sound: **Mala** (warm bead each rep)
 - Haptics, practice mode (focus lock), Face ID app lock
 - Onboarding tap-along · **3 free sessions** · **3-day** intro trial (RevenueCat)
 - Streaks, session history, home-screen **widget** (`repit://practice?start=1`)

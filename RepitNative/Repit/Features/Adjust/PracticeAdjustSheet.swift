@@ -8,7 +8,6 @@ struct PracticeAdjustSheet: View {
     @Bindable var settings: PracticeSettings
     let isSessionActive: Bool
     var onOpenAllSettings: () -> Void
-    var onPreviewSound: (TickSound) -> Void
 
     private var estimatedSeconds: Double {
         guard settings.targetReps > 0 else { return 0 }
@@ -33,7 +32,6 @@ struct PracticeAdjustSheet: View {
 
                     targetRepsSection
                     intervalSection
-                    soundSection
                     hapticsSection
 
                     Button {
@@ -149,51 +147,6 @@ struct PracticeAdjustSheet: View {
                     .foregroundStyle(RepitTheme.Colors.textTertiary)
             }
         }
-    }
-
-    private var soundSection: some View {
-        VStack(alignment: .leading, spacing: RepitTheme.Spacing.xs) {
-            Text("Tick sound")
-                .font(RepitTheme.Typography.labelMeta)
-                .foregroundStyle(RepitTheme.Colors.textTertiary)
-                .textCase(.uppercase)
-
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-                ForEach(TickSound.allCases) { sound in
-                    soundButton(sound)
-                }
-            }
-        }
-    }
-
-    private func soundButton(_ sound: TickSound) -> some View {
-        let selected = settings.tickSound == sound
-        return Button {
-            settings.tickSound = sound
-            persist()
-            onPreviewSound(sound)
-            if settings.hapticsEnabled { HapticFeedback.light() }
-        } label: {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(sound.rawValue)
-                    .font(RepitTheme.Typography.body)
-                Text(sound.hint)
-                    .font(RepitTheme.Typography.caption)
-                    .foregroundStyle(RepitTheme.Colors.textTertiary)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(RepitTheme.Spacing.s)
-            .background(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(selected ? RepitTheme.Colors.accent.opacity(0.15) : RepitTheme.Colors.surface)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(selected ? RepitTheme.Colors.accent.opacity(0.5) : Color.white.opacity(0.06), lineWidth: 1)
-            )
-        }
-        .buttonStyle(.plain)
-        .foregroundStyle(selected ? RepitTheme.Colors.accent : RepitTheme.Colors.textSecondary)
     }
 
     private var hapticsSection: some View {
