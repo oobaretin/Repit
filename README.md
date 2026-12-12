@@ -16,7 +16,7 @@ open RepitNative/Repit.xcodeproj
 2. **Signing & Capabilities** → your team (Debug: `com.oobaretin.repit.native.dev`)  
 3. **Run** (⌘R) · **Test** (⌘U) for unit tests  
 
-Full setup (RevenueCat, widget, deep links): [RepitNative/README.md](RepitNative/README.md) · [docs/repit-native-migration.md](docs/repit-native-migration.md)
+Full setup (RevenueCat, widget, deep links): [RepitNative/README.md](RepitNative/README.md) · [docs/repit-native-migration.md](docs/repit-native-migration.md) · [docs/ux-navigation.md](docs/ux-navigation.md)
 
 ## Features (native v2)
 

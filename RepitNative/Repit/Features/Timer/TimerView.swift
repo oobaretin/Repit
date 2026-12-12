@@ -80,7 +80,8 @@ struct TimerView: View {
                                 totalReps: settings.totalReps,
                                 currentStreak: currentStreak,
                                 longestStreak: PracticeStats.longestStreak(from: sessionHistory),
-                                repsThisWeek: PracticeStats.repsInLastDays(from: sessionHistory, days: 7)
+                                repsThisWeek: PracticeStats.repsInLastDays(from: sessionHistory, days: 7),
+                                onTap: { showSettings = true }
                             )
                         }
 
@@ -265,6 +266,17 @@ struct TimerView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Enter practice mode")
+            } else if !focusLocked {
+                Button {
+                    showSettings = true
+                } label: {
+                    Image(systemName: "gearshape")
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(RepitTheme.Colors.textSecondary)
+                        .frame(width: RepitTheme.Spacing.minTouchTarget, height: RepitTheme.Spacing.minTouchTarget)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Settings")
             }
         }
     }

@@ -40,7 +40,7 @@ struct PracticeAdjustSheet: View {
                         dismiss()
                         onOpenAllSettings()
                     } label: {
-                        Text("All settings — history, presets & security")
+                        Text("Reminder, lock & subscription…")
                             .font(RepitTheme.Typography.body)
                             .frame(maxWidth: .infinity, minHeight: RepitTheme.Spacing.minTouchTarget)
                     }

@@ -72,4 +72,4 @@ Repit/
   Features/      (added step-by-step)
 ```
 
-See [docs/repit-native-migration.md](../docs/repit-native-migration.md) for the full build order.
+See [docs/repit-native-migration.md](../docs/repit-native-migration.md) for the full build order and [docs/ux-navigation.md](../docs/ux-navigation.md) for screen flow.

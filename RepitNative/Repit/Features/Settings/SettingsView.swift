@@ -5,14 +5,34 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
+    @Query(sort: \SessionRecord.completedAt, order: .reverse) private var recentSessions: [SessionRecord]
+
     @Bindable var settings: PracticeSettings
     var onLockNow: (() -> Void)?
 
     @State private var reminderStatusMessage = ""
 
+    private static let historyDisplayLimit = 20
+
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    if recentSessions.isEmpty {
+                        Text("No sessions recorded yet")
+                            .foregroundStyle(RepitTheme.Colors.textTertiary)
+                    } else {
+                        ForEach(recentSessions.prefix(Self.historyDisplayLimit)) { session in
+                            sessionHistoryRow(session)
+                        }
+                    }
+                } header: {
+                    Text("Recent sessions")
+                } footer: {
+                    Text("Day streak uses consecutive calendar days with at least one completed session.")
+                        .font(RepitTheme.Typography.labelMeta)
+                }
+
                 Section("Practice") {
                     TextField("Mantra or intention", text: $settings.practiceIntention)
                         .textInputAutocapitalization(.sentences)
@@ -140,5 +160,26 @@ struct SettingsView: View {
         let result = await ReminderService.sync(settings: settings)
         reminderStatusMessage = result.message
         persist()
+    }
+
+    @ViewBuilder
+    private func sessionHistoryRow(_ session: SessionRecord) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(session.completedAt.formatted(date: .abbreviated, time: .shortened))
+                .font(RepitTheme.Typography.body)
+            Text(historyDetail(for: session))
+                .font(RepitTheme.Typography.caption)
+                .foregroundStyle(RepitTheme.Colors.textTertiary)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func historyDetail(for session: SessionRecord) -> String {
+        let reps = session.reps == 1 ? "1 rep" : "\(session.reps) reps"
+        let interval = String(format: "%.1fs", session.intervalSeconds)
+        if let durationSec = session.durationSec, durationSec > 0 {
+            return "\(reps) · \(interval) · \(FormatDuration.string(seconds: Double(durationSec)))"
+        }
+        return "\(reps) · \(interval) · \(session.tickSound.rawValue)"
     }
 }
