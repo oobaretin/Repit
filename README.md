@@ -62,6 +62,7 @@ npm run open:ios
 |----------|----------|
 | App icon / brand | [`brand/`](brand/README.md) — `npm run generate:icons` (legacy sync) |
 | App Store copy | [docs/app-store-copy.md](docs/app-store-copy.md) |
+| Submit checklist | [docs/app-store-submit-checklist.md](docs/app-store-submit-checklist.md) |
 | Screenshots | [docs/screenshot-guide.md](docs/screenshot-guide.md) |
 | Privacy policy | [https://oobaretin.github.io/Repit/](https://oobaretin.github.io/Repit/) |
 | QA | [docs/qa-test-report.md](docs/qa-test-report.md) |
