@@ -1,7 +1,7 @@
 # Repit — App Store Copy
 
 Use this when creating the listing in App Store Connect.  
-**Bundle ID:** `com.repit.app` · **Category:** Health & Fitness · **Version:** 1.1.0
+**Bundle ID:** `com.repit.app` · **Category:** Health & Fitness · **Version:** 2.0.0 (native `MARKETING_VERSION`)
 
 ---
 
@@ -27,7 +27,7 @@ Use this when creating the listing in App Store Connect.
 
 ## Monetization
 
-**Model:** Free download · **3-day free trial** · **$24.99/year** or **$4.99/month** after trial.
+**Model:** Free download · **3 free practice sessions** · **3-day free trial** · **$24.99/year** or **$4.99/month** after trial.
 
 Full plan, onboarding, and paywall copy: [subscription-plan.md](./subscription-plan.md).
 
@@ -50,19 +50,19 @@ Repit is a minimal japa and mala timer for mantra practice, breath counting, and
 
 Try three practice sessions free. After that, start a 3-day free trial — then choose annual ($24.99/year) or monthly ($4.99/month). Cancel anytime in your Apple ID subscription settings.
 
-Set your target — 27, 54, 108, 1000, or any count — tap Start, and follow the breathing circle. Each rep brings a gentle sound and haptic tap so you can stay present without watching the screen.
+Set your target — 27, 54, 108, 1000, or any count — tap Start, and follow the breathing circle. Each rep brings a gentle Mala tick and optional haptic tap so you can stay present without watching the screen.
 
 FEATURES
 
 • Japa & mala timer — traditional presets (27, 54, 108, 1000) or any custom count
 • Breathing circle — visual rhythm synced to your interval
 • Mala tick — warm bead sound each rep
-• Haptic feedback — light tap on each repetition (iPhone)
+• Haptic feedback — light tap on each repetition (iPhone), optional in settings
 • Focus lock — hide controls during a session; hold to unlock when needed
 • Practice tracking — session history, day streaks, and lifetime stats on your device
 • Home Screen widget — streak and weekly reps at a glance
-• Custom presets — save your favorite rep count, interval, and sound
-• Privacy first — no account required; Face ID unlock stays on your device
+• Daily reminder — optional local notification at a time you choose
+• Privacy first — no account required; Face ID app lock stays on your device
 
 SUBSCRIPTION
 
@@ -81,7 +81,7 @@ Repit stays out of your way: dark, elegant, and designed for uninterrupted pract
 Questions or feedback? Contact us through the support link in the listing.
 ```
 
-(~1,350 characters — well under the 4,000 limit)
+(~1,400 characters — well under the 4,000 limit)
 
 ---
 
@@ -103,17 +103,16 @@ mantra,meditation,timer,breath counting,mala beads,affirmation,japa,108,repetiti
 
 ---
 
-## What's New (Version 1.0)
+## What's New (Version 2.0)
 
 ```
-Repit is a japa and mala repetition timer for mantra, breath counting, and mindful practice.
+Repit 2.0 is a native SwiftUI app built for iOS — faster, calmer, and still fully private on your device.
 
+• Native timer with Liquid Glass design and smooth practice circle
+• Mala tick sound on every rep
 • Three free sessions, then 3-day trial — annual or monthly subscription
-• Traditional presets: 27, 54, 108, 1000
-• Home Screen widget — streak and weekly reps
-• Breathing circle synced to your pace
-• Mala tick sound each rep
-• Focus lock, Face ID app lock, and on-device session stats
+• Onboarding tap-along, focus lock, Face ID app lock, daily reminders
+• Session history and streaks in Settings; Home Screen widget support
 ```
 
 ---
@@ -125,6 +124,7 @@ Repit is a japa and mala repetition timer for mantra, breath counting, and mindf
 | **Privacy Policy URL** | `https://oobaretin.github.io/Repit/` |
 | **Support URL** | `https://github.com/oobaretin/Repit/issues` |
 | **Marketing URL** | *(optional)* `https://github.com/oobaretin/Repit` |
+| **Terms of Use (EULA)** | `https://www.apple.com/legal/internet-services/itunes/dev/stdeula/` |
 
 Update the privacy URL if you use a custom domain later.
 
@@ -132,24 +132,26 @@ Update the privacy URL if you use a custom domain later.
 
 ## App Store Connect — Privacy Questionnaire (summary)
 
-Based on current app behavior:
+**Align answers with [docs/index.html](./index.html) (live privacy policy).** When unsure, match RevenueCat’s current App Store data disclosure guidance.
 
-| Data type | Collected? | Linked to user? | Used for tracking? |
-|-----------|------------|-----------------|-------------------|
-| Contact info | No | — | — |
-| Health & fitness | No* | — | — |
-| Financial info | No* | — | — |
-| Location | No | — | — |
-| User content | No | — | — |
-| Identifiers | No | — | — |
-| Usage data / analytics | No | — | — |
-| Diagnostics | No | — | — |
+| Data type | Collected? | Linked to user? | Used for tracking? | Notes |
+|-----------|------------|-----------------|-------------------|--------|
+| Contact info | No | — | — | No account |
+| Health & fitness | No* | — | — | *Practice counts stored **locally only** |
+| Financial info (payment card) | No | — | — | Apple processes payments |
+| Purchases | Yes** | Often **Not linked** per Apple categories | No | **StoreKit + RevenueCat** for entitlement checks |
+| Location | No | — | — | — |
+| User content | No*** | — | — | ***Mantra/intention **on device only** |
+| Identifiers | Yes** | Per Apple / RC questionnaire | No | Device/purchase identifiers via Apple & RevenueCat when subscribing |
+| Usage data / analytics | No† | — | — | †No first-party analytics SDK in Repit |
+| Diagnostics | No | — | — | No crash SDK in current build |
+| Notifications | Optional | On device | No | Local reminders only if user enables |
 
-\* Session rep counts are stored **locally on device only** — not transmitted. Apple may still ask about “Fitness” if you describe breath counting; answer based on whether you claim health features (Repit is a general mindfulness timer, not a medical/health tracker).
+**Subscriptions:** Payment and billing are handled by Apple. Repit does not store card details. Subscription status is checked on-device via StoreKit and RevenueCat.
 
-**Subscriptions:** Payment and billing are handled by Apple. Repit does not store card or payment details. Subscription status is verified on-device via StoreKit.
+**Face ID:** Used for optional app unlock only; processed on-device via iOS.
 
-**Face ID:** Used for app unlock only; processed on-device via iOS — declare if prompted under authentication/biometric usage.
+**After you configure RevenueCat:** Reconcile the **Purchases** / **Identifiers** rows in App Store Connect with RevenueCat’s privacy dashboard — we do not operate a first-party backend.
 
 ---
 
@@ -172,17 +174,20 @@ Replace with your legal name before submission.
 Optional field when submitting:
 
 ```
-Repit is a japa and mala repetition timer. No account is required.
+Repit is a japa and mala repetition timer. No login or demo account is required.
 
-Subscriptions: complete onboarding → tap "Begin practice" → finish **three** free sessions → paywall on session 4 → start 3-day trial with sandbox Apple ID when prompted.
-Products: com.repit.app.premium.annual and com.repit.app.premium.monthly (3-day free trial each).
+Subscriptions: complete onboarding → tap "Begin practice" → finish three free sessions → paywall on session 4 start → "Start 3-day free trial" → sandbox Apple ID when prompted.
+Products: com.repit.app.premium.annual and com.repit.app.premium.monthly (3-day introductory offer each).
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Restore purchases is on the paywall.
+Privacy: https://oobaretin.github.io/Repit/
+Restore purchases: paywall and Settings → Subscription.
 
-Home Screen widget: complete a session → add Repit "Practice" widget from the Home Screen gallery.
+Daily reminder: Settings → Practice reminder → iOS notification permission when enabled.
 
-To test Face ID lock: open Settings → tap Lock app → unlock with Face ID.
-To test focus lock: start a session → controls hide automatically → hold the unlock button at the bottom for ~1.2 seconds.
+Home Screen widget: complete a session → add Repit widget from the gallery. Release builds use App Group group.com.repit.app for widget stats.
 
-All session data is stored locally on the device and shared with the widget via App Group group.com.repit.app.
+Face ID lock: Settings → Lock when leaving app → return to app to unlock.
+Focus lock: start a session → controls hide → hold unlock ~1.2s at bottom.
+
+Practice data stays on device (SwiftData); widget reads summary via App Group only.
 ```
