@@ -19,8 +19,11 @@ export interface SubscriptionStatus {
 class SubscriptionService {
   private configured = false;
 
+  /** Simulated purchases only in Vite dev builds without an API key — never in production. */
   private get useDevMode(): boolean {
-    return !API_KEY || !Capacitor.isNativePlatform();
+    if (import.meta.env.PROD) return false;
+    if (!Capacitor.isNativePlatform()) return !API_KEY;
+    return !API_KEY;
   }
 
   async initialize(): Promise<void> {

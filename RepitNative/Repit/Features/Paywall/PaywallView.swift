@@ -72,6 +72,7 @@ struct PaywallView: View {
                             .repitGlassCard(cornerRadius: 12)
                     }
 
+                    #if DEBUG
                     if subscription.devMode {
                         Text("Preview mode — purchases are simulated until RevenueCat is configured.")
                             .font(RepitTheme.Typography.labelMeta)
@@ -81,6 +82,7 @@ struct PaywallView: View {
                             .padding(RepitTheme.Spacing.s)
                             .repitGlassCard(cornerRadius: 12)
                     }
+                    #endif
 
                     primaryCTA
 

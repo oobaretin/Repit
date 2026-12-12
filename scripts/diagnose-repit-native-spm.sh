@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Diagnose RevenueCat SPM linkage for Repit Native (logs NDJSON for debug session a5c2d4).
+# Diagnose RevenueCat SPM linkage for Repit Native (optional local NDJSON log).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-LOG="${ROOT}/.cursor/debug-a5c2d4.log"
+LOG="${REPIT_SPM_DIAG_LOG:-${ROOT}/.cursor/repit-spm-diagnose.log}"
 PROJECT="${ROOT}/RepitNative/Repit.xcodeproj"
 TS="$(date +%s)000"
 
 log_json() {
   local hyp="$1" msg="$2" data="$3"
-  printf '%s\n' "{\"sessionId\":\"a5c2d4\",\"timestamp\":${TS},\"hypothesisId\":\"${hyp}\",\"location\":\"diagnose-repit-native-spm.sh\",\"message\":\"${msg}\",\"data\":${data}}" >>"$LOG"
+  printf '%s\n' "{\"timestamp\":${TS},\"hypothesisId\":\"${hyp}\",\"location\":\"diagnose-repit-native-spm.sh\",\"message\":\"${msg}\",\"data\":${data}}" >>"$LOG"
 }
 
 # #region agent log

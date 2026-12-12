@@ -15,7 +15,7 @@ final class SubscriptionService {
     static let shared = SubscriptionService()
 
     private(set) var trialDaysLeft: Int?
-    private(set) var devMode = true
+    private(set) var devMode = false
     private(set) var isConfigured = false
 
     private let devPremiumKey = "repit-native-devPremium"
@@ -63,7 +63,9 @@ final class SubscriptionService {
             let info = try await Purchases.shared.customerInfo()
             apply(customerInfo: info, to: settings, modelContext: modelContext)
         } catch {
+            #if DEBUG
             assertionFailure("RevenueCat customerInfo failed: \(error)")
+            #endif
         }
     }
 
