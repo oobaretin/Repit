@@ -22,7 +22,7 @@ struct SettingsView: View {
                         Text("No sessions recorded yet")
                             .foregroundStyle(RepitTheme.Colors.textTertiary)
                     } else {
-                        ForEach(recentSessions.prefix(Self.historyDisplayLimit)) { session in
+                        ForEach(Array(recentSessions.prefix(Self.historyDisplayLimit)), id: \.id) { session in
                             sessionHistoryRow(session)
                         }
                     }

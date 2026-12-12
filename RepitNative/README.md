@@ -10,9 +10,19 @@ The Capacitor/React app in the repo root is [deprecated](../docs/capacitor-legac
 open RepitNative/Repit.xcodeproj
 ```
 
-1. Scheme **Repit** → an **iPhone Simulator**
+1. Scheme **Repit** → run destination **BNW Dev** (or any iOS 18 simulator; create one in **Window → Devices and Simulators** if needed)
 2. **Signing & Capabilities** → your Personal Team (Debug bundle ID: `com.oobaretin.repit.native.dev`)
 3. **Run** (⌘R)
+
+CLI build for the booted **BNW Dev** sim:
+
+```bash
+cd RepitNative
+xcodebuild -project Repit.xcodeproj -scheme Repit \
+  -destination 'platform=iOS Simulator,name=BNW Dev' build
+```
+
+If the disk is nearly full, clear **Derived Data** (Xcode → Settings → Locations) or `rm -rf ~/Library/Developer/Xcode/DerivedData/Repit-*` before resolving Swift packages.
 
 The scheme builds **Repit** and embeds **RepitWidgetExtension** (home-screen widget).
 

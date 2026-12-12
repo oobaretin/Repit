@@ -31,14 +31,14 @@ struct PracticeProgressCard: View {
                     cardContent
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Practice progress")
                 .accessibilityHint("Opens settings and recent sessions")
             } else {
                 cardContent
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("Practice progress")
             }
         }
-        .accessibilityElement(children: onTap == nil ? .combine : .ignore)
-        .accessibilityLabel("Practice progress")
-        .accessibilityAddTraits(onTap == nil ? [] : .isButton)
     }
 
     private var cardContent: some View {
