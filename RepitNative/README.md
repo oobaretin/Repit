@@ -10,6 +10,8 @@ The Capacitor/React app in the repo root is [deprecated](../docs/capacitor-legac
 open RepitNative/Repit.xcodeproj
 ```
 
+Use **`RepitNative/Repit.xcodeproj`**, not `ios/App/App.xcworkspace` (legacy Capacitor). Scheme: **Repit** · destination: **BNW Dev**.
+
 1. Scheme **Repit** → run destination **BNW Dev** (or any iOS 18 simulator; create one in **Window → Devices and Simulators** if needed)
 2. **Signing & Capabilities** → your Personal Team (Debug bundle ID: `com.oobaretin.repit.native.dev`)
 3. **Run** (⌘R)
