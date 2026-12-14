@@ -60,8 +60,11 @@ struct FocusLockOverlayView: View {
                 let elapsed = Date().timeIntervalSince(start)
                 holdProgress = CGFloat(min(1, elapsed / FocusLockMetrics.holdDuration))
                 if elapsed >= FocusLockMetrics.holdDuration {
-                    cancelHold()
-                    HapticFeedback.light()
+                    guard holdTask != nil else { return }
+                    holdTask?.cancel()
+                    holdTask = nil
+                    holdProgress = 0
+                    HapticFeedback.success()
                     onUnlock()
                     return
                 }

@@ -4,6 +4,7 @@ import SwiftUI
 struct PaywallView: View {
     @Bindable var settings: PracticeSettings
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var afterFreeSessions: Bool
     var allowsDismiss: Bool
@@ -114,12 +115,18 @@ struct PaywallView: View {
                 .font(RepitTheme.Typography.title)
                 .foregroundStyle(RepitTheme.Colors.textPrimary)
                 .multilineTextAlignment(.center)
+                .lineLimit(paywallTitleLineLimit)
+                .minimumScaleFactor(0.92)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
+                .accessibilityAddTraits(.isHeader)
 
             Text(copy.subtitle)
                 .font(RepitTheme.Typography.caption)
                 .foregroundStyle(RepitTheme.Colors.textSecondary)
                 .multilineTextAlignment(.center)
+                .lineLimit(paywallSubtitleLineLimit)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
         }
         .padding(.vertical, RepitTheme.Spacing.xs)
@@ -144,6 +151,10 @@ struct PaywallView: View {
             Text(busy ? "Please wait…" : RepitSubscription.trialButtonTitle)
                 .font(RepitTheme.Typography.body.weight(.semibold))
                 .foregroundStyle(Color(red: 3 / 255, green: 7 / 255, blue: 18 / 255))
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.9)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, RepitTheme.Spacing.m)
                 .background(
@@ -177,6 +188,14 @@ struct PaywallView: View {
         }
         .padding(RepitTheme.Spacing.m)
         .repitGlassCard(cornerRadius: 12)
+    }
+
+    private var paywallTitleLineLimit: Int {
+        dynamicTypeSize.isAccessibilitySize ? 6 : 3
+    }
+
+    private var paywallSubtitleLineLimit: Int {
+        dynamicTypeSize.isAccessibilitySize ? 12 : 5
     }
 
     private var copy: (title: String, subtitle: String) {

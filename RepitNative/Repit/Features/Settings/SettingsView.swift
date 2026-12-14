@@ -4,6 +4,7 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @Query(sort: \SessionRecord.completedAt, order: .reverse) private var recentSessions: [SessionRecord]
 
@@ -11,8 +12,10 @@ struct SettingsView: View {
     var onLockNow: (() -> Void)?
 
     @State private var reminderStatusMessage = ""
+    @State private var historyReveal = false
 
     private static let historyDisplayLimit = 20
+    private static let historyStaggerStep: Double = 0.04
 
     var body: some View {
         NavigationStack {
@@ -34,9 +37,18 @@ struct SettingsView: View {
                                 .foregroundStyle(RepitTheme.Colors.textTertiary)
                                 .repitGlassFormSurface()
                         } else {
-                            ForEach(Array(recentSessions.prefix(Self.historyDisplayLimit)), id: \.id) { session in
+                            ForEach(Array(recentSessions.prefix(Self.historyDisplayLimit).enumerated()), id: \.element.id) { index, session in
                                 sessionHistoryRow(session)
                                     .repitGlassFormSurface()
+                                    .opacity(historyReveal ? 1 : 0)
+                                    .offset(y: historyReveal ? 0 : 6)
+                                    .animation(
+                                        RepitTheme.Motion.preferred(
+                                            reduceMotion,
+                                            .smooth(duration: 0.3).delay(Double(index) * Self.historyStaggerStep)
+                                        ),
+                                        value: historyReveal
+                                    )
                             }
                         }
                     } header: {
@@ -169,6 +181,19 @@ struct SettingsView: View {
             .task {
                 let result = await ReminderService.sync(settings: settings)
                 reminderStatusMessage = result.message
+            }
+            .onAppear {
+                if reduceMotion {
+                    historyReveal = true
+                } else {
+                    historyReveal = false
+                    withAnimation {
+                        historyReveal = true
+                    }
+                }
+            }
+            .onDisappear {
+                historyReveal = false
             }
         }
         .preferredColorScheme(.dark)

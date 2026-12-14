@@ -8,14 +8,16 @@ struct OnboardingMiniCircle: View {
     var isButton: Bool = false
     var action: (() -> Void)?
 
-    private let size: CGFloat = 220
-    private let lineWidth: CGFloat = 8
+    @ScaledMetric(relativeTo: .largeTitle) private var ringSize: CGFloat = 220
+    @ScaledMetric(relativeTo: .largeTitle) private var countFontSize: CGFloat = 48
+
+    private var lineWidth: CGFloat { ringSize * (8 / 220) }
 
     var body: some View {
         let content = ZStack {
             Circle()
                 .fill(RepitGlass.glowGradient)
-                .blur(radius: 18)
+                .blur(radius: ringSize * (18 / 220))
                 .opacity(0.35 + 0.25 * progress)
                 .scaleEffect(1.05)
 
@@ -56,16 +58,18 @@ struct OnboardingMiniCircle: View {
                     .textCase(.uppercase)
                     .kerning(2)
                     .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
 
                 Text("\(count)")
-                    .font(.system(size: 48, weight: .semibold, design: .rounded))
+                    .font(.system(size: countFontSize, weight: .semibold, design: .rounded))
                     .foregroundStyle(RepitTheme.Colors.textPrimary)
                     .shadow(color: RepitTheme.Colors.accent.opacity(0.25), radius: 8)
                     .monospacedDigit()
                     .contentTransition(.numericText())
             }
         }
-        .frame(width: size, height: size)
+        .frame(width: ringSize, height: ringSize)
 
         if isButton, let action {
             Button(action: action) { content }
