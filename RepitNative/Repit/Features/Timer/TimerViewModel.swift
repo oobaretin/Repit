@@ -65,15 +65,19 @@ final class TimerViewModel {
 
     /// 0…1 glow intensity while running (breathes through each interval).
     func glowIntensity(at date: Date = .now) -> Double {
+        let progress = continuousProgress(at: date)
+        let goalGradient = progress >= 0.85 ? ((progress - 0.85) / 0.15) * 0.35 : 0
+
         switch phase {
         case .running:
             let elapsed = date.timeIntervalSince(intervalAnchor ?? date)
             let t = min(1, max(0, elapsed / max(intervalSeconds, 0.1)))
-            return 0.4 + 0.6 * sin(t * .pi)
+            let breath = 0.4 + 0.6 * sin(t * .pi)
+            return min(1, breath + goalGradient)
         case .finished:
             return 1
         case .paused:
-            return 0.55
+            return min(1, 0.55 + goalGradient * 0.6)
         default:
             return 0.32
         }

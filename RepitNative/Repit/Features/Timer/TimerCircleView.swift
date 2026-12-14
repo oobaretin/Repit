@@ -10,6 +10,8 @@ struct TimerCircleView: View {
   private let ringSize: CGFloat = 292
   private let lineWidth: CGFloat = 11
 
+  @ScaledMetric(relativeTo: .largeTitle) private var centerFontSize: CGFloat = 56
+
   @State private var repNumberScale: CGFloat = 1
   @State private var tickFlash: CGFloat = 0
 
@@ -115,7 +117,7 @@ struct TimerCircleView: View {
           .frame(minHeight: 14)
 
         Text(viewModel.centerTitle)
-          .font(.system(size: 56, weight: .semibold, design: .rounded))
+          .font(.system(size: centerFontSize, weight: .semibold, design: .rounded))
           .foregroundStyle(RepitTheme.Colors.textPrimary)
           .shadow(color: RepitTheme.Colors.accent.opacity(0.35 * glow), radius: 12)
           .monospacedDigit()

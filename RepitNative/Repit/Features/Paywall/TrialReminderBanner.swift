@@ -18,9 +18,9 @@ struct TrialReminderBanner: View {
                 Image(systemName: "xmark")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(RepitTheme.Colors.textTertiary)
-                    .padding(8)
             }
             .buttonStyle(.plain)
+            .frame(minWidth: RepitTheme.Spacing.minTouchTarget, minHeight: RepitTheme.Spacing.minTouchTarget)
             .accessibilityLabel("Dismiss")
         }
         .padding(RepitTheme.Spacing.m)

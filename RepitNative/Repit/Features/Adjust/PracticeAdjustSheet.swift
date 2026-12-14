@@ -14,45 +14,55 @@ struct PracticeAdjustSheet: View {
         return Double(settings.targetReps) * settings.intervalSeconds
     }
 
+    private var chipCorner: CGFloat { RepitGlass.insetCornerRadius(padding: RepitTheme.Spacing.xs) }
+
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: RepitTheme.Spacing.l) {
-                    if isSessionActive {
-                        Text("Session in progress — rep count and interval are locked until you finish or restart.")
-                            .font(RepitTheme.Typography.caption)
-                            .foregroundStyle(Color.orange.opacity(0.9))
-                            .padding(RepitTheme.Spacing.s)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(
-                                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                    .fill(Color.orange.opacity(0.12))
-                            )
-                    }
+            ZStack {
+                RepitTheme.Colors.background.ignoresSafeArea()
 
-                    targetRepsSection
-                    intervalSection
-                    hapticsSection
+                Circle()
+                    .fill(RepitGlass.glowGradient)
+                    .frame(width: 260, height: 260)
+                    .blur(radius: 40)
+                    .opacity(0.2)
+                    .offset(y: -120)
 
-                    Button {
-                        dismiss()
-                        onOpenAllSettings()
-                    } label: {
-                        Text("Reminder, lock & subscription…")
-                            .font(RepitTheme.Typography.body)
-                            .frame(maxWidth: .infinity, minHeight: RepitTheme.Spacing.minTouchTarget)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: RepitTheme.Spacing.m) {
+                        if isSessionActive {
+                            Text("Session in progress — rep count and interval are locked until you finish or restart.")
+                                .font(RepitTheme.Typography.caption)
+                                .foregroundStyle(Color.orange.opacity(0.9))
+                                .padding(RepitTheme.Spacing.s)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .repitGlassCard(cornerRadius: RepitGlass.insetCornerRadius())
+                        }
+
+                        glassSection { targetRepsSection }
+                        glassSection { intervalSection }
+                        glassSection { hapticsSection }
+
+                        Button {
+                            dismiss()
+                            onOpenAllSettings()
+                        } label: {
+                            Text("Reminder, lock & subscription…")
+                                .font(RepitTheme.Typography.body)
+                                .frame(maxWidth: .infinity, minHeight: RepitTheme.Spacing.minTouchTarget)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(RepitTheme.Colors.textSecondary)
                     }
-                    .buttonStyle(.bordered)
-                    .tint(RepitTheme.Colors.textSecondary)
+                    .padding(RepitTheme.Spacing.m)
                 }
-                .padding(RepitTheme.Spacing.m)
             }
-            .background(RepitTheme.Colors.background)
             .navigationTitle("Adjust practice")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
+                        .fontWeight(.semibold)
                         .foregroundStyle(RepitTheme.Colors.accent)
                 }
             }
@@ -62,12 +72,20 @@ struct PracticeAdjustSheet: View {
         .preferredColorScheme(.dark)
     }
 
+    private func glassSection<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        content()
+            .padding(RepitTheme.Spacing.m)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .repitGlassCard()
+    }
+
     private var targetRepsSection: some View {
         VStack(alignment: .leading, spacing: RepitTheme.Spacing.xs) {
             Text("Target reps")
                 .font(RepitTheme.Typography.labelMeta)
                 .foregroundStyle(RepitTheme.Colors.textTertiary)
                 .textCase(.uppercase)
+                .kerning(1.1)
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
                 ForEach(RepPresets.values, id: \.self) { preset in
@@ -101,17 +119,11 @@ struct PracticeAdjustSheet: View {
             Text(RepPresets.label(for: preset))
                 .font(RepitTheme.Typography.body)
                 .frame(maxWidth: .infinity, minHeight: RepitTheme.Spacing.minTouchTarget)
-                .background(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(selected ? RepitTheme.Colors.accent.opacity(0.2) : RepitTheme.Colors.surface)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .stroke(selected ? RepitTheme.Colors.accent : Color.clear, lineWidth: 1)
-                )
+                .contentShape(RoundedRectangle(cornerRadius: chipCorner, style: .continuous))
         }
         .buttonStyle(.plain)
         .foregroundStyle(selected ? RepitTheme.Colors.accent : RepitTheme.Colors.textSecondary)
+        .repitGlassSelectableCard(selected: selected, cornerRadius: chipCorner)
         .disabled(isSessionActive)
     }
 
@@ -122,10 +134,12 @@ struct PracticeAdjustSheet: View {
                     .font(RepitTheme.Typography.labelMeta)
                     .foregroundStyle(RepitTheme.Colors.textTertiary)
                     .textCase(.uppercase)
+                    .kerning(1.1)
                 Spacer()
                 Text("\(settings.intervalSeconds, specifier: "%.1f")s")
                     .font(RepitTheme.Typography.caption)
                     .foregroundStyle(RepitTheme.Colors.accent)
+                    .monospacedDigit()
                     .padding(.horizontal, RepitTheme.Spacing.s)
                     .padding(.vertical, RepitTheme.Spacing.xxs)
                     .background(Capsule().fill(RepitTheme.Colors.accent.opacity(0.15)))

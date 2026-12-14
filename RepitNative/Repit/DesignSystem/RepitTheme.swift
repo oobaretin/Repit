@@ -24,11 +24,13 @@ enum RepitTheme {
     }
 
     enum Typography {
-        static let largeTitle = Font.system(size: 34, weight: .semibold, design: .default)
-        static let title = Font.system(size: 22, weight: .semibold, design: .default)
-        static let body = Font.system(size: 17, weight: .regular, design: .default)
-        static let caption = Font.system(size: 13, weight: .medium, design: .default)
-        static let labelMeta = Font.system(size: 11, weight: .medium, design: .default)
+        /// Semantic styles for Dynamic Type (ios-polish).
+        static let largeTitle = Font.largeTitle.weight(.semibold)
+        static let title = Font.title2.weight(.semibold)
+        static let body = Font.body
+        static let caption = Font.caption.weight(.medium)
+        static let labelMeta = Font.caption2.weight(.medium)
+        static let roundedLargeTitle = Font.system(.largeTitle, design: .rounded).weight(.semibold)
     }
 
     enum Motion {

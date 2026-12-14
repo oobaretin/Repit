@@ -5,6 +5,11 @@ enum RepitGlass {
     static let cornerRadius: CGFloat = 16
     static let circlePlateOpacity: Double = 0.12
 
+    /// Nested radius: inner = outer − padding (ios-polish).
+    static func insetCornerRadius(outer: CGFloat = cornerRadius, padding: CGFloat = RepitTheme.Spacing.s) -> CGFloat {
+        max(4, outer - padding)
+    }
+
     static var edgeGradient: LinearGradient {
         LinearGradient(
             colors: [

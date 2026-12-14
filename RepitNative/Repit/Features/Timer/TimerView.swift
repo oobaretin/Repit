@@ -43,10 +43,12 @@ struct TimerView: View {
                             TrialReminderBanner(daysLeft: subscription.trialDaysLeft ?? 0) {
                                 trialReminderDismissed = true
                             }
+                            .transition(.opacity.combined(with: .move(edge: .top)))
                         }
                         timerHeader
                         sessionBar
                     }
+                    .animation(RepitTheme.Motion.preferred(reduceMotion, .smooth(duration: 0.28)), value: showTrialReminder)
                     .padding(.horizontal, RepitTheme.Spacing.m)
                     .padding(.top, RepitTheme.Spacing.s)
                 }
@@ -246,7 +248,7 @@ struct TimerView: View {
         HStack(spacing: RepitTheme.Spacing.xs) {
             BrandRingView(size: 28)
             Text("Repit")
-                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                .font(RepitTheme.Typography.caption.weight(.semibold))
                 .foregroundStyle(RepitTheme.Colors.textSecondary)
             Spacer()
             if viewModel.isSessionActive {
@@ -275,22 +277,24 @@ struct TimerView: View {
         }
     }
 
-    @ViewBuilder
     private var sessionBar: some View {
-        if viewModel.phase == .paused {
-            HStack {
-                Text(summaryLine)
+        Group {
+            if viewModel.phase == .paused {
+                HStack {
+                    Text(summaryLine)
+                        .font(RepitTheme.Typography.caption)
+                        .foregroundStyle(RepitTheme.Colors.textSecondary)
+                    Spacer()
+                    Button("Restart") {
+                        viewModel.restartFromPaused()
+                    }
                     .font(RepitTheme.Typography.caption)
-                    .foregroundStyle(RepitTheme.Colors.textSecondary)
-                Spacer()
-                Button("Restart") {
-                    viewModel.restartFromPaused()
+                    .foregroundStyle(RepitTheme.Colors.accent)
                 }
-                .font(RepitTheme.Typography.caption)
-                .foregroundStyle(RepitTheme.Colors.accent)
+                .padding(.vertical, RepitTheme.Spacing.xs)
             }
-            .padding(.vertical, RepitTheme.Spacing.xs)
         }
+        .frame(minHeight: 32, alignment: .leading)
     }
 
     private var summaryLine: String {
