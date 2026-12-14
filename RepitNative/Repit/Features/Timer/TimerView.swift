@@ -243,7 +243,6 @@ struct TimerView: View {
         }
     }
 
-    @ViewBuilder
     private var timerHeader: some View {
         HStack(spacing: RepitTheme.Spacing.xs) {
             BrandRingView(size: 28)
@@ -251,29 +250,38 @@ struct TimerView: View {
                 .font(RepitTheme.Typography.caption.weight(.semibold))
                 .foregroundStyle(RepitTheme.Colors.textSecondary)
             Spacer()
-            if viewModel.isSessionActive {
-                Button {
-                    focusLocked = true
-                } label: {
-                    Image(systemName: "lock.fill")
+            if !focusLocked, viewModel.isSessionActive || viewModel.phase == .idle || viewModel.phase == .paused {
+                Button(action: headerTrailingAction) {
+                    Image(systemName: headerTrailingSymbol)
                         .font(.body.weight(.medium))
-                        .foregroundStyle(RepitTheme.Colors.accent)
+                        .foregroundStyle(headerTrailingTint)
+                        .contentTransition(.symbolEffect(.replace))
                         .frame(width: RepitTheme.Spacing.minTouchTarget, height: RepitTheme.Spacing.minTouchTarget)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Enter practice mode")
-            } else if !focusLocked {
-                Button {
-                    showSettings = true
-                } label: {
-                    Image(systemName: "gearshape")
-                        .font(.body.weight(.medium))
-                        .foregroundStyle(RepitTheme.Colors.textSecondary)
-                        .frame(width: RepitTheme.Spacing.minTouchTarget, height: RepitTheme.Spacing.minTouchTarget)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Settings")
+                .accessibilityLabel(headerTrailingAccessibilityLabel)
+                .animation(RepitTheme.Motion.preferred(reduceMotion, RepitTheme.Motion.springSnappy), value: viewModel.isSessionActive)
             }
+        }
+    }
+
+    private var headerTrailingSymbol: String {
+        viewModel.isSessionActive ? "lock.fill" : "gearshape"
+    }
+
+    private var headerTrailingTint: Color {
+        viewModel.isSessionActive ? RepitTheme.Colors.accent : RepitTheme.Colors.textSecondary
+    }
+
+    private var headerTrailingAccessibilityLabel: String {
+        viewModel.isSessionActive ? "Enter practice mode" : "Settings"
+    }
+
+    private func headerTrailingAction() {
+        if viewModel.isSessionActive {
+            focusLocked = true
+        } else {
+            showSettings = true
         }
     }
 

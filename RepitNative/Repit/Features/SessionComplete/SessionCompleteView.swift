@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct SessionCompleteView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     let reps: Int
     let totalSessions: Int
     let durationSec: Int?
@@ -11,6 +13,8 @@ struct SessionCompleteView: View {
     let isPremium: Bool
     var onDismiss: () -> Void
     var onSameAgain: () -> Void
+
+    @State private var celebrationPulse = false
 
     private let successGreen = Color(red: 52 / 255, green: 211 / 255, blue: 153 / 255)
     private let successMuted = Color(red: 52 / 255, green: 211 / 255, blue: 153 / 255, opacity: 0.85)
@@ -32,22 +36,30 @@ struct SessionCompleteView: View {
                             .stroke(successGreen.opacity(0.28), lineWidth: 1)
                             .frame(width: 80, height: 80)
                         Image(systemName: "checkmark")
-                            .font(.system(size: 36, weight: .semibold))
+                            .font(.title.weight(.semibold))
                             .foregroundStyle(successGreen)
+                            .symbolEffect(.bounce, value: celebrationPulse)
                     }
                     .padding(.bottom, RepitTheme.Spacing.xs)
 
                     Text(DisplayName.sessionCompleteGreeting(displayName: displayName))
                         .font(RepitTheme.Typography.title)
                         .foregroundStyle(RepitTheme.Colors.textPrimary)
+                        .multilineTextAlignment(.center)
+
+                    Text(statsHeadline)
+                        .font(RepitTheme.Typography.title.weight(.semibold))
+                        .foregroundStyle(successMuted)
+                        .monospacedDigit()
+                        .multilineTextAlignment(.center)
 
                     Text("Rest here a moment.")
                         .font(RepitTheme.Typography.caption)
                         .foregroundStyle(RepitTheme.Colors.textSecondary)
 
                     completionLine
-                        .font(RepitTheme.Typography.body)
-                        .foregroundStyle(RepitTheme.Colors.textSecondary)
+                        .font(RepitTheme.Typography.caption)
+                        .foregroundStyle(RepitTheme.Colors.textTertiary)
                         .multilineTextAlignment(.center)
 
                     if !practiceIntention.isEmpty {
@@ -111,6 +123,18 @@ struct SessionCompleteView: View {
             }
         }
         .accessibilityAddTraits(.isModal)
+        .onAppear {
+            guard !reduceMotion else { return }
+            celebrationPulse = true
+        }
+        .sensoryFeedback(.success, trigger: celebrationPulse)
+    }
+
+    private var statsHeadline: String {
+        if let durationSec {
+            return "\(reps.formatted()) reps · \(FormatDuration.string(seconds: Double(durationSec)))"
+        }
+        return "\(reps.formatted()) reps"
     }
 
     private var completionLine: Text {

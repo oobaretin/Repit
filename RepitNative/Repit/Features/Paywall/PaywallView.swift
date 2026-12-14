@@ -160,9 +160,10 @@ struct PaywallView: View {
     private var legalFooter: some View {
         VStack(spacing: RepitTheme.Spacing.s) {
             Text(RepitSubscription.subscriptionLegal)
-                .font(.system(size: 11))
+                .font(RepitTheme.Typography.labelMeta)
                 .foregroundStyle(RepitTheme.Colors.textTertiary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: RepitTheme.Spacing.m) {
                 Link("Privacy Policy", destination: RepitSubscription.privacyPolicyURL)
@@ -170,7 +171,7 @@ struct PaywallView: View {
                     .foregroundStyle(RepitTheme.Colors.textTertiary)
                 Link("Terms of Use (EULA)", destination: RepitSubscription.termsOfUseURL)
             }
-            .font(.system(size: 11))
+            .font(RepitTheme.Typography.labelMeta)
             .foregroundStyle(RepitTheme.Colors.accent.opacity(0.85))
             .frame(maxWidth: .infinity)
         }
